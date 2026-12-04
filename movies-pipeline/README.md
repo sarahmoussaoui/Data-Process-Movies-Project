@@ -37,7 +37,7 @@ Windows:
 python -m venv venv
 venv\Scripts\activate
 python -m pip install --upgrade pip
-pip install -e ".[dev]
+pip install -e ".[dev]"
 ```
 
 macOS / Linux:
@@ -46,10 +46,10 @@ macOS / Linux:
 python3 -m venv venv
 source venv/bin/activate
 python -m pip install --upgrade pip
-pip install -e ".[dev]
+pip install -e ".[dev]"
 ```
 
-`pip install -e ".[dev]` installs the project, the packages it needs and the development tools (pytest, ruff, Jupyter), all listed in `pyproject.toml`.
+`pip install -e ".[dev]"` installs the project, the packages it needs and the development tools (pytest, ruff, Jupyter), all listed in `pyproject.toml`.
 
 ## Run the pipeline
 
@@ -173,6 +173,29 @@ A value is empty when the movie is not in the source that provides it.
 
 `master_dataset.csv` has the same rows. Its source columns are prefixed (`tmdb_`, `numbers_`, `rotten_`) and it adds `master_id`, `title_normalized`, the title of the movie in each source, the TMDB id and the two matching scores (`score_tmdb_numbers`, `score_master_rotten`).
 
+## Indicators and notebooks
+
+Each indicator is a function that takes the analysis table and returns a table or a number. Its docstring gives the population and the formula. The notebooks only call these functions, draw the figures and comment them.
+
+| Module (`src/movies_pipeline/analysis/`) | Notebook (`notebooks/`)      | Questions                                                                                                                                     |
+| ---------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `box_office.py`                          | `box_office.ipynb`           | What goes with a high box office; domestic and international shares; The Numbers films compared with the rest of TMDB                         |
+| `ratings.py`                             | `critics_vs_audience.ipynb`  | Do critics and audience agree; which films divide them; Rotten Tomatoes compared with TMDB; effect of the number of reviews; verified ratings |
+| `characteristics.py`                     | `film_characteristics.ipynb` | Ratings, durations and box office by genre; genres over time; directors; release months                                                       |
+
+To run a notebook, build the data first, then execute it:
+
+```text
+python -m movies_pipeline.pipeline --source frozen
+jupyter nbconvert --to notebook --execute --inplace notebooks/box_office.ipynb
+```
+
+In an editor, choose the kernel of the project's environment. To make it available everywhere, run once:
+
+```text
+python -m ipykernel install --user --name movies-pipeline --display-name "Python (movies-pipeline)"
+```
+
 ## Tests and code quality
 
 ```text
@@ -181,7 +204,7 @@ ruff check
 ruff format
 ```
 
-The tests cover the cleaning rules, title normalization and matching, the validation schemas, the three collectors (against fake sources, so no internet is needed) and the whole pipeline (offline, re-run, invalid input). One group of tests rebuilds the master table from the frozen copy and compares it with the reference numbers of that copy.
+The tests cover the cleaning rules, title normalization and matching, the validation schemas, the three collectors (against fake sources, so no internet is needed), the whole pipeline (offline, re-run, invalid input) and every indicator (on small tables where the result can be checked by hand). One group of tests rebuilds the master table from the frozen copy and compares it with the reference numbers of that copy.
 
 ## Settings
 
@@ -205,7 +228,9 @@ movies-pipeline/
     cleaning/                 one module per source
     matching/                 title normalization and master table
     pipeline.py               runs every stage, in order
+    analysis/                 indicators (KPIs): one function each
   tests/                      automatic checks of the code
+  notebooks/                  figures and commentary, built on the indicators
   data/frozen/                dated copy of the collected data (in Git)
   data/raw/                   data collected by live runs (generated)
   data/processed/             cleaned sources (generated)
