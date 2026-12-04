@@ -1,20 +1,22 @@
 """Fixtures shared by several test files."""
 
-import pandas as pd
 import pytest
 
+from movies_pipeline import ingest
 from movies_pipeline.cleaning.rotten_tomatoes import clean_rotten_tomatoes
 from movies_pipeline.cleaning.the_numbers import clean_the_numbers
 from movies_pipeline.cleaning.tmdb import clean_tmdb
-from movies_pipeline.config import load_config
+from movies_pipeline.config import PROJECT_ROOT
 from movies_pipeline.matching.master import build_master
+
+# Always the copy committed with the project, whatever DATA_DIR says.
+FROZEN_DATA_DIR = PROJECT_ROOT / "data"
 
 
 @pytest.fixture(scope="session")
 def frozen_raw():
     """The three raw tables of the frozen copy, read once for the whole test session."""
-    raw_files = load_config().paths.raw_files
-    return {source: pd.read_csv(path) for source, path in raw_files.items()}
+    return ingest.load_frozen(FROZEN_DATA_DIR)
 
 
 @pytest.fixture(scope="session")

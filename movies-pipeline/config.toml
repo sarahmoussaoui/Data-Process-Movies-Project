@@ -1,32 +1,21 @@
-
-[project]
-name = "movies-pipeline"
-start_year = 2019
-end_year = 2026
+# Project settings. Nothing here is secret, so this file is committed to Git.
+# The TMDB API key is NOT here: it is read from the TMDB_API_KEY environment variable (.env).
+# The data folder can be overridden with the DATA_DIR environment variable.
 
 [paths]
 data_dir = "data"
-frozen_dir = "data/frozen"
-processed_dir = "data/processed"
-merged_dir = "data/merged"
-reports_dir = "docs"
 
-[paths.raw_files]
-tmdb = "data/frozen/tmdb_raw_2019_2026.csv"
-the_numbers = "data/frozen/the_numbers_worldwide_all_years.csv"
-rotten_tomatoes = "data/frozen/rotten_tomatoes_raw.csv"
+[date_range]
+start_year = 2019
+end_year = 2026
 
-[paths.processed_files]
-tmdb = "data/processed/tmdb_cleaned.csv"
-the_numbers = "data/processed/the_numbers_cleaned.csv"
-rotten_tomatoes = "data/processed/rotten_tomatoes_cleaned.csv"
+[matching]
+# Minimum similarity (in %) between two normalized titles of the same year.
+# 100 = the normalized titles must be identical.
+similarity_threshold = 100
 
-[paths.merged_files]
-master = "data/merged/master_dataset.csv"
-analysis = "data/merged/df_for_analysis.csv"
-
+# Settings used when the data is collected from the live sources.
 [sources.tmdb]
-name = "TMDB"
 base_url = "https://api.themoviedb.org/3"
 endpoint = "/discover/movie"
 api_key_env = "TMDB_API_KEY"
@@ -35,35 +24,11 @@ max_pages_per_year = 500
 request_delay_seconds = 0.05
 
 [sources.the_numbers]
-name = "The Numbers"
 base_url = "https://www.the-numbers.com"
 yearly_url = "/box-office-records/worldwide/all-movies/cumulative/released-in-{year}"
-movie_page_url = "https://www.the-numbers.com"
 request_timeout_seconds = 15
 request_delay_seconds = 1.5
 
 [sources.rotten_tomatoes]
-name = "Rotten Tomatoes"
 base_url = "https://www.rottentomatoes.com"
 movie_url = "/m/{slug}"
-
-[date_range]
-start_year = 2019
-end_year = 2026
-
-[matching]
-method = "greedy_one_to_one"
-similarity_metric = "normalized_levenshtein"
-similarity_threshold = 100
-require_same_release_year = true
-keep_digits_in_normalized_titles = true
-
-[filters]
-# No additional popularity or vote-count filtering is applied yet.
-min_vote_count = 0
-min_popularity = 0.0
-
-[data_quality]
-remove_exact_duplicates = true
-handle_missing_values = true
-preserve_original_files = true
