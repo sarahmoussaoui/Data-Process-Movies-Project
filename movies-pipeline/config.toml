@@ -34,3 +34,12 @@ request_delay_seconds = 1.5
 [sources.rotten_tomatoes]
 base_url = "https://www.rottentomatoes.com"
 movie_url = "/m/{slug}"
+user_agent = "movies-pipeline/0.1 (university data project)"
+request_timeout_seconds = 15
+request_delay_seconds = 2.0
+# Each run looks up a limited number of pages, so that it stays short and polite.
+max_requests_per_run = 300
+# Only TMDB movies with at least this many votes are looked up.
+min_vote_count = 100
+# A movie that was looked up is not looked up again before this many days.
+recheck_after_days = 30
