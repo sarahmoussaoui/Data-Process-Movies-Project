@@ -90,8 +90,18 @@ def candidates(*movies):
 
 def test_make_slug():
     assert rt.make_slug("Avengers: Endgame") == "avengers_endgame"
-    assert rt.make_slug("  Spider-Man:  Far From Home ") == "spiderman_far_from_home"
+    assert rt.make_slug("Mission: Impossible - Fallout") == "mission_impossible_fallout"
+    assert rt.make_slug("Don't Look Up") == "dont_look_up"
     assert rt.make_slug("기생충") == ""
+
+
+def test_make_slug_turns_hyphens_into_separators():
+    assert rt.make_slug("  Spider-Man:  No Way Home ") == "spider_man_no_way_home"
+
+
+def test_make_slug_removes_accents_and_spells_out_ampersands():
+    assert rt.make_slug("Pokémon Detective Pikachu") == "pokemon_detective_pikachu"
+    assert rt.make_slug("Hobbs & Shaw") == "hobbs_and_shaw"
 
 
 def test_parse_movie_page_reads_scores_and_movie_info():

@@ -13,6 +13,7 @@ The site has no list to download, so the page of a movie is looked up from its T
 import logging
 import re
 import time
+import unicodedata
 from datetime import date, timedelta
 from typing import Any
 
@@ -29,8 +30,17 @@ ATTEMPT_COLUMNS = ["tmdb_id", "rt_slug", "status", "checked_on"]
 
 
 def make_slug(title: str) -> str:
-    """Turn a title into the last part of a movie address: lowercase, no symbol, "_" for spaces."""
-    text = re.sub(r"[^a-z0-9\s]", "", str(title).lower())
+    """Turn a title into the last part of a movie address, the way the site writes it.
+
+    "Spider-Man: No Way Home" -> "spider_man_no_way_home"
+    Lowercase, accents removed, "&" written "and", hyphens and spaces become "_",
+    every other symbol is dropped.
+    """
+    text = unicodedata.normalize("NFKD", str(title).lower())
+    text = "".join(char for char in text if not unicodedata.combining(char))
+    text = text.replace("&", " and ")
+    text = re.sub(r"[-\u2013\u2014]", " ", text)  # hyphen, en dash, em dash
+    text = re.sub(r"[^a-z0-9\s]", "", text)
     return re.sub(r"\s+", "_", text.strip())
 
 
