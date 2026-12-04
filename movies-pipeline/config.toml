@@ -21,6 +21,7 @@ endpoint = "/discover/movie"
 api_key_env = "TMDB_API_KEY"
 sort_by = "popularity.desc"
 max_pages_per_year = 500
+request_timeout_seconds = 30
 request_delay_seconds = 0.05
 
 [sources.the_numbers]
