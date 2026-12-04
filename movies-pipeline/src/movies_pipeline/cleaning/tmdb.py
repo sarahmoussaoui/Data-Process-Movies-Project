@@ -1,25 +1,10 @@
 """Cleaning functions for the TMDB dataset."""
 
 import ast
-import re
-import unicodedata
 
 import pandas as pd
 
-
-def normalize_title(title: str) -> str:
-    """Normalize a movie title for duplicate detection."""
-
-    title = unicodedata.normalize("NFKD", str(title).lower())
-
-    # Remove accents
-    title = "".join(char for char in title if not unicodedata.combining(char))
-
-    # Keep Latin letters, numbers and spaces
-    title = re.sub(r"[^a-z\s0-9]", "", title)
-
-    # Remove extra spaces
-    return re.sub(r"\s+", " ", title).strip()
+from movies_pipeline.matching.normalize import normalize_title
 
 
 def parse_genre_ids(value) -> list:

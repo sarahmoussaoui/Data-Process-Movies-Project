@@ -5,16 +5,12 @@ import pytest
 
 from movies_pipeline.cleaning.rotten_tomatoes import clean_rotten_tomatoes
 from movies_pipeline.cleaning.the_numbers import clean_the_numbers
-from movies_pipeline.cleaning.tmdb import clean_tmdb, normalize_title
+from movies_pipeline.cleaning.tmdb import clean_tmdb
 
-# ---------------------------------------------------------
+# ----------------------------------------
+# -----------------
 # TMDB
 # ---------------------------------------------------------
-
-
-def test_normalize_title():
-    assert normalize_title("Amélie") == "amelie"
-    assert normalize_title("The Avengers: Endgame!") == "the avengers endgame"
 
 
 def test_clean_tmdb():
