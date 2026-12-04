@@ -1,17 +1,10 @@
 """Regression test: the new code reproduces the master table of the original project.
 
-It runs on the frozen copy in data/frozen. The expected numbers below are those of the
-original project; update them only when the frozen copy itself is replaced.
+It runs on the frozen copy in data/frozen (see conftest.py). The expected numbers below are
+those of the original project; update them only when the frozen copy itself is replaced.
 """
 
-import pandas as pd
-import pytest
-
-from movies_pipeline.cleaning.rotten_tomatoes import clean_rotten_tomatoes
-from movies_pipeline.cleaning.the_numbers import clean_the_numbers
-from movies_pipeline.cleaning.tmdb import clean_tmdb
-from movies_pipeline.config import load_config
-from movies_pipeline.matching.master import build_analysis_table, build_master
+from movies_pipeline.matching.master import build_analysis_table
 
 EXPECTED_ROWS = 78_546
 
@@ -27,30 +20,21 @@ EXPECTED_SOURCE_COMBINATIONS = {
 }
 
 
-@pytest.fixture(scope="module")
-def master():
-    raw_files = load_config().paths.raw_files
-    tmdb = clean_tmdb(pd.read_csv(raw_files["tmdb"]))
-    numbers = clean_the_numbers(pd.read_csv(raw_files["the_numbers"]))
-    rotten = clean_rotten_tomatoes(pd.read_csv(raw_files["rotten_tomatoes"]))
-    return build_master(tmdb, numbers, rotten)
+def test_master_has_the_same_size_as_the_original(frozen_master):
+    assert len(frozen_master) == EXPECTED_ROWS
 
 
-def test_master_has_the_same_size_as_the_original(master):
-    assert len(master) == EXPECTED_ROWS
-
-
-def test_master_has_the_same_source_combinations_as_the_original(master):
-    combinations = master.groupby(["in_tmdb", "in_numbers", "in_rotten"]).size().to_dict()
+def test_master_has_the_same_source_combinations_as_the_original(frozen_master):
+    combinations = frozen_master.groupby(["in_tmdb", "in_numbers", "in_rotten"]).size().to_dict()
     assert combinations == EXPECTED_SOURCE_COMBINATIONS
 
 
-def test_master_has_no_duplicate_movie(master):
-    comparable = master[master["title_normalized"] != ""]
+def test_master_has_no_duplicate_movie(frozen_master):
+    comparable = frozen_master[frozen_master["title_normalized"] != ""]
     assert not comparable.duplicated(subset=["title_normalized", "year"]).any()
 
 
-def test_analysis_table_has_one_row_per_master_row(master):
-    table = build_analysis_table(master)
+def test_analysis_table_has_one_row_per_master_row(frozen_master):
+    table = build_analysis_table(frozen_master)
     assert len(table) == EXPECTED_ROWS
     assert table.shape[1] == 27
