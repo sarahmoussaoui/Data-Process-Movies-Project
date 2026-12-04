@@ -2,6 +2,8 @@
 
 import pandas as pd
 
+from movies_pipeline.matching.normalize import normalize_title
+
 BOX_OFFICE_COLUMNS = [
     "domestic_box_office",
     "international_box_office",
@@ -69,6 +71,7 @@ def clean_the_numbers(raw: pd.DataFrame) -> pd.DataFrame:
     - Convert box-office values into numeric values.
     - Convert domestic share into a numeric percentage.
     - Extract the complete movie title and year from title_url.
+    - Keep one row per movie (normalized title + year): the highest worldwide box office.
     - Keep the original URL and final column order.
     """
 
@@ -102,6 +105,17 @@ def clean_the_numbers(raw: pd.DataFrame) -> pd.DataFrame:
     extracted = extract_title_and_year(df["title_url"])
     df["title"] = extracted["title"]
     df["year"] = extracted["year"]
+
+    # The same movie can be collected twice, under two addresses, when the site renames
+    # its page. Box office only grows over time, so the highest figure is the latest one.
+    title_norm = df["title"].map(normalize_title)
+    by_box_office = df.assign(title_norm=title_norm).sort_values(
+        "worldwide_box_office", ascending=False, kind="stable"
+    )
+    duplicate = by_box_office["title_norm"].ne("") & by_box_office.duplicated(
+        subset=["title_norm", "year"], keep="first"
+    )
+    df = df[~duplicate.reindex(df.index)]
 
     # Keep the required columns in the correct order
     return df[OUTPUT_COLUMNS].reset_index(drop=True)

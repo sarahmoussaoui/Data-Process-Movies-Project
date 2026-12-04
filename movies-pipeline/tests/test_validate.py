@@ -4,7 +4,7 @@ import pandas as pd
 import pandera.errors
 import pytest
 
-from movies_pipeline.validate import validate_master, validate_raw
+from movies_pipeline.validate import duplicated_movies, validate_master, validate_raw
 
 # ---------------------------------------------------------
 # Raw schemas
@@ -64,6 +64,16 @@ def test_master_rejects_a_duplicated_movie(frozen_master):
         validate_master(master)
 
     assert "no duplicate movie" in str(error.value)
+
+
+def test_duplicated_movies_lists_the_rows_in_conflict(frozen_master):
+    assert duplicated_movies(frozen_master).empty
+
+    master = pd.concat([frozen_master, frozen_master.head(1)], ignore_index=True)
+
+    duplicates = duplicated_movies(master)
+    assert len(duplicates) == 2
+    assert duplicates["title"].nunique() == 1
 
 
 def test_master_rejects_a_score_out_of_range(frozen_master):

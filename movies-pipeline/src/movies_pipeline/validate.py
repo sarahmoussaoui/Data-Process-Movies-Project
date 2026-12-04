@@ -91,10 +91,19 @@ def _number(*checks: pa.Check) -> pa.Column:
     return pa.Column(checks=list(checks), nullable=True)
 
 
+def duplicated_movies(master: pd.DataFrame) -> pd.DataFrame:
+    """Return the rows of the master table that share a normalized title and a year.
+
+    Titles without Latin letters have an empty normalized title and are not compared.
+    """
+    comparable = master["title_normalized"] != ""
+    duplicated = master.duplicated(subset=["title_normalized", "year"], keep=False)
+    columns = ["title", "year", "in_tmdb", "in_numbers", "in_rotten"]
+    return master.loc[comparable & duplicated, columns].sort_values(["year", "title"])
+
+
 def _no_duplicate_movie(df: pd.DataFrame) -> bool:
-    """A movie (normalized title + year) appears once. Titles without Latin letters are skipped."""
-    comparable = df[df["title_normalized"] != ""]
-    return not comparable.duplicated(subset=["title_normalized", "year"]).any()
+    return duplicated_movies(df).empty
 
 
 def _n_sources_matches_flags(df: pd.DataFrame) -> bool:

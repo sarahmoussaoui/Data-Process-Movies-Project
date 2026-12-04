@@ -86,6 +86,10 @@ def fetch_the_numbers(
         address = settings["base_url"] + settings["yearly_url"].format(year=year)
         response = http.get(address, headers=headers, timeout=timeout)
         year_rows = parse_year_table(response.text, settings["base_url"])
+        if not year_rows:
+            # Stop here: the lists replace the stored ones, so an unreadable page
+            # must not silently remove a whole year.
+            raise http.SourceError(f"{address} lists no movie: the page layout may have changed")
         logger.info("the_numbers: year %d, %d movies listed", year, len(year_rows))
         rows.extend(year_rows)
         time.sleep(delay)

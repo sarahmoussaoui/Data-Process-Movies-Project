@@ -2,6 +2,8 @@
 
 import pandas as pd
 
+from movies_pipeline.matching.normalize import normalize_title
+
 IMPORTANT_COLUMNS = [
     "Title",
     "Audience score",
@@ -220,5 +222,13 @@ def clean_rotten_tomatoes(raw: pd.DataFrame) -> pd.DataFrame:
         subset=["title", "release_date_theaters_year"],
         keep="first",
     ).reset_index(drop=True)
+
+    # Same rule on the normalized title ("JOKER" and "Joker" are one movie), because
+    # this is the form used to match the sources.
+    title_norm = df["title"].map(normalize_title)
+    duplicate = title_norm.ne("") & df.assign(title_norm=title_norm).duplicated(
+        subset=["title_norm", "release_date_theaters_year"], keep="first"
+    )
+    df = df[~duplicate].reset_index(drop=True)
 
     return df[OUTPUT_COLUMNS]

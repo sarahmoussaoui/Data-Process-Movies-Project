@@ -79,6 +79,15 @@ def test_parse_year_table_without_table_returns_nothing():
     assert the_numbers.parse_year_table("<html><body>Maintenance</body></html>", "") == []
 
 
+def test_fetch_the_numbers_stops_when_a_yearly_page_lists_no_movie(monkeypatch):
+    monkeypatch.setattr(
+        requests, "get", lambda url, **kwargs: FakeResponse("<html><body>Maintenance</body></html>")
+    )
+
+    with pytest.raises(the_numbers.http.SourceError, match="lists no movie"):
+        the_numbers.fetch_the_numbers(2025, 2025, SETTINGS)
+
+
 def test_fetch_the_numbers_reads_the_full_title_from_the_movie_page(fake_site):
     movies = the_numbers.fetch_the_numbers(2025, 2026, SETTINGS)
 

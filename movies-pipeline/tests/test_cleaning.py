@@ -7,8 +7,7 @@ from movies_pipeline.cleaning.rotten_tomatoes import clean_rotten_tomatoes
 from movies_pipeline.cleaning.the_numbers import clean_the_numbers
 from movies_pipeline.cleaning.tmdb import clean_tmdb
 
-# ----------------------------------------
-# -----------------
+# ---------------------------------------------------------
 # TMDB
 # ---------------------------------------------------------
 
@@ -96,6 +95,27 @@ def test_clean_the_numbers():
     assert len(clean.columns) == 8
 
 
+def test_clean_the_numbers_keeps_the_latest_figures_of_a_movie_collected_twice():
+    # The site renamed the page of "Movie A": same movie, two addresses.
+    raw = pd.DataFrame(
+        {
+            "rank": [1, 2, 1],
+            "title": ["Movie A", "Movie B", "Movie A"],
+            "title_url": ["Movie A (2020)", "Movie B (2020)", "Movie A! (2020)"],
+            "url": ["https://example.com/old-a", "https://example.com/b", "https://example.com/a"],
+            "domestic_box_office": ["$100,000", "$200,000", "$120,000"],
+            "international_box_office": ["$50,000", "$80,000", "$60,000"],
+            "worldwide_box_office": ["$150,000", "$280,000", "$180,000"],
+            "domestic_share": ["66.7%", "71.4%", "66.7%"],
+        }
+    )
+
+    clean = clean_the_numbers(raw)
+
+    assert clean["title"].tolist() == ["Movie B", "Movie A!"]
+    assert clean["worldwide_box_office"].tolist() == [280000, 180000]
+
+
 def test_clean_the_numbers_does_not_modify_raw():
     raw = pd.DataFrame(
         {
@@ -170,6 +190,33 @@ def test_clean_rotten_tomatoes():
     assert clean.loc[0, "runtime_minutes"] == 10
 
     assert len(clean.columns) == 15
+
+
+def test_clean_rotten_tomatoes_keeps_one_row_per_normalized_title_and_year():
+    row = {
+        "Audience score": "90%",
+        "Critics reviews": "100 Reviews",
+        "Critics score": "95%",
+        "Audience reviews": "1,000+ Verified Ratings",
+        "Release Date (Theaters)": "Oct 4, 2019, Wide",
+        "Genre": "Drama",
+        "Director": "Director A",
+        "Original Language": "English",
+        "Runtime": "2h 2m",
+        "Summary": "Summary",
+    }
+    raw = pd.DataFrame(
+        [
+            {"Title": "Joker", **row},
+            {"Title": "JOKER", **row},
+            {"Title": "Joker", **row, "Release Date (Theaters)": "Feb 27, 1989"},
+        ]
+    )
+
+    clean = clean_rotten_tomatoes(raw)
+
+    assert clean["title"].tolist() == ["Joker", "Joker"]
+    assert clean["release_date_theaters_year"].tolist() == [2019, 1989]
 
 
 def test_clean_rotten_tomatoes_does_not_modify_raw():

@@ -18,7 +18,9 @@ One command builds everything, and it can be re-run safely: running it twice giv
 | [The Numbers](https://www.the-numbers.com/)        | Domestic, international and worldwide box office                 | Web page of the 100 highest-grossing films of each release year |
 | [Rotten Tomatoes](https://www.rottentomatoes.com/) | Critic score, audience score, genre, director, runtime           | Film pages, looked up from the TMDB titles                      |
 
-A dated copy of the collected data is stored in `data/frozen/`. The pipeline reads this copy, so the project runs without internet access and without an API key.
+A dated copy of the collected data is stored in `data/frozen/`. The pipeline can read this copy, so the project runs without internet access and without an API key.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## Install
 
@@ -35,7 +37,7 @@ Windows:
 python -m venv venv
 venv\Scripts\activate
 python -m pip install --upgrade pip
-pip install -e ".[dev]"
+pip install -e ".[dev]
 ```
 
 macOS / Linux:
@@ -44,15 +46,35 @@ macOS / Linux:
 python3 -m venv venv
 source venv/bin/activate
 python -m pip install --upgrade pip
-pip install -e . --group dev
+pip install -e ".[dev]
 ```
 
 `pip install -e ".[dev]` installs the project, the packages it needs and the development tools (pytest, ruff, Jupyter), all listed in `pyproject.toml`.
 
 ## Run the pipeline
 
+From the frozen copy (no internet, no API key):
+
 ```text
 python -m movies_pipeline.pipeline --source frozen
+```
+
+From the live sources (needs a TMDB API key, see Settings):
+
+```text
+python -m movies_pipeline.pipeline --source api
+```
+
+A quick live run, to check that everything works (about two minutes):
+
+```text
+python -m movies_pipeline.pipeline --source api --tmdb-pages 2 --rt-requests 10
+```
+
+From what the live runs collected so far, without contacting any site:
+
+```text
+python -m movies_pipeline.pipeline --source raw
 ```
 
 Expected output (times and paths differ):
@@ -75,17 +97,30 @@ INFO save: 78546 rows written to .../data/merged/master_dataset.csv
 | validate | Checks the master table against a schema             | `validate.py` |
 | save     | Writes the cleaned sources and the merged tables     | `pipeline.py` |
 
-If the data is invalid, the pipeline lists the problems, writes nothing and exits with code 1.
+If the data is invalid, the pipeline lists the problems, writes no output table and exits with code 1.
+
+### What a live run does
+
+`--source api` adds new data to what was collected before (`data/raw/`, or the frozen copy the first time):
+
+- **TMDB**: reads the movie lists again; a movie already known is replaced by its latest version (votes, popularity).
+- **The Numbers**: reads the yearly lists again and replaces the stored ones, so the table always holds the 100 highest-grossing movies of each year, as on the site; the page of a movie is visited only the first time the movie appears.
+- **Rotten Tomatoes**: looks up the most voted TMDB movies that are still missing, at most 300 requests per run, 2 seconds apart. Every look-up is remembered, found or not, so the same page is not requested again for 30 days. When the page found is not a film of the expected year, the address with the year (`/m/joker_2019`) is tried as well.
+
+Every request has a timeout and is checked; a temporary failure is retried three times. The limits are in `config.toml`.
+
+Both commands can be re-run safely: the same input always gives the same files, and a live run never duplicates a movie.
 
 ### Files produced
 
-| File                                         | Content                                                                      |
-| -------------------------------------------- | ---------------------------------------------------------------------------- |
-| `data/processed/tmdb_cleaned.csv`            | Cleaned TMDB data                                                            |
-| `data/processed/the_numbers_cleaned.csv`     | Cleaned The Numbers data                                                     |
-| `data/processed/rotten_tomatoes_cleaned.csv` | Cleaned Rotten Tomatoes data                                                 |
-| `data/merged/master_dataset.csv`             | One row per movie, with the columns of every source and the matching details |
-| `data/merged/df_for_analysis.csv`            | The same rows with only the columns used for analysis                        |
+| File                                         | Content                                                                                              |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `data/processed/tmdb_cleaned.csv`            | Cleaned TMDB data                                                                                    |
+| `data/processed/the_numbers_cleaned.csv`     | Cleaned The Numbers data                                                                             |
+| `data/processed/rotten_tomatoes_cleaned.csv` | Cleaned Rotten Tomatoes data                                                                         |
+| `data/merged/master_dataset.csv`             | One row per movie, with the columns of every source and the matching details                         |
+| `data/merged/df_for_analysis.csv`            | The same rows with only the columns used for analysis                                                |
+| `data/raw/`                                  | Raw data collected by live runs, and the list of Rotten Tomatoes look-ups (only with `--source api`) |
 
 These files are rebuilt by the pipeline, so they are not stored in Git.
 
@@ -146,14 +181,14 @@ ruff check
 ruff format
 ```
 
-The tests cover the cleaning rules, title normalization and matching, the validation schemas, and the whole pipeline (offline, re-run, invalid input). One group of tests rebuilds the master table from the frozen copy and compares it with the reference numbers of that copy.
+The tests cover the cleaning rules, title normalization and matching, the validation schemas, the three collectors (against fake sources, so no internet is needed) and the whole pipeline (offline, re-run, invalid input). One group of tests rebuilds the master table from the frozen copy and compares it with the reference numbers of that copy.
 
 ## Settings
 
 `config.toml` holds the settings that are not secret: data folder, range of release years, matching threshold, addresses of the sources.
 
 - The data folder can be changed with the `DATA_DIR` environment variable.
-- The TMDB API key is not needed to run the pipeline on the frozen copy. It is only used to collect new data and is read from a `.env` file that is never committed.
+- The TMDB API key is not needed to run the pipeline on the frozen copy. For a live run, create a file named `.env` at the project root containing the line `TMDB_API_KEY=your_key`. This file is never committed. A free key is available from the [TMDB API settings](https://www.themoviedb.org/settings/api).
 
 ## Project structure
 
@@ -164,13 +199,15 @@ movies-pipeline/
   README.md
   src/movies_pipeline/
     config.py                 reads config.toml
-    ingest.py                 reads the raw data
+    ingest.py                 reads the frozen copy, or collects and merges new data
+    sources/                  one collector per source, and the shared request function
     validate.py               schemas for the raw sources and the master table
     cleaning/                 one module per source
     matching/                 title normalization and master table
     pipeline.py               runs every stage, in order
   tests/                      automatic checks of the code
   data/frozen/                dated copy of the collected data (in Git)
+  data/raw/                   data collected by live runs (generated)
   data/processed/             cleaned sources (generated)
   data/merged/                merged tables (generated)
   docs/                       data inventory

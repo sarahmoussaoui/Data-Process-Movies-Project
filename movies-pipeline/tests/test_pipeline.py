@@ -57,6 +57,19 @@ def test_pipeline_works_in_path_with_spaces_and_accents(tmp_path, frozen_raw, no
     assert output.exists()
 
 
+def test_pipeline_raw_rebuilds_from_collected_data_without_internet(
+    tmp_path, frozen_raw, no_internet
+):
+    data_dir = data_dir_with_frozen_sample(tmp_path, frozen_raw)
+    # What a live run would have left in data/raw: here, only 100 of the TMDB movies.
+    (data_dir / "raw").mkdir()
+    frozen_raw["tmdb"].head(100).to_csv(data_dir / "raw" / ingest.FROZEN_FILES["tmdb"], index=False)
+
+    master = pd.read_csv(pipeline.run("raw", data_dir), low_memory=False)
+
+    assert master["in_tmdb"].sum() <= 100
+
+
 def test_pipeline_rejects_unknown_source(tmp_path):
     with pytest.raises(ValueError, match="Unknown source"):
         pipeline.run("somewhere", tmp_path)

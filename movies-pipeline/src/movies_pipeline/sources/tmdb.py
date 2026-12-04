@@ -37,7 +37,7 @@ def read_api_key(env_name: str = "TMDB_API_KEY") -> str:
     load_dotenv(PROJECT_ROOT / ".env")
     api_key = os.environ.get(env_name)
     if not api_key:
-        raise RuntimeError(
+        raise http.SourceError(
             f"{env_name} is not set. Create a .env file at the project root "
             f"containing the line {env_name}=your_key (this file is never committed)."
         )
