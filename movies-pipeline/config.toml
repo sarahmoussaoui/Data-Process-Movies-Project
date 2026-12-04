@@ -27,6 +27,7 @@ request_delay_seconds = 0.05
 [sources.the_numbers]
 base_url = "https://www.the-numbers.com"
 yearly_url = "/box-office-records/worldwide/all-movies/cumulative/released-in-{year}"
+user_agent = "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/117.0"
 request_timeout_seconds = 15
 request_delay_seconds = 1.5
 
