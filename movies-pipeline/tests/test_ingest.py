@@ -1,9 +1,13 @@
 """Tests for the collection of new data. The three live sources are replaced by fakes."""
 
+from dataclasses import replace
+
 import pandas as pd
 import pytest
 
 from movies_pipeline import ingest, pipeline
+from movies_pipeline.config import load_config
+from movies_pipeline.sources.http import SourceError
 from movies_pipeline.sources.rotten_tomatoes import ATTEMPT_COLUMNS
 
 SAMPLE_ROWS = 3000
@@ -154,6 +158,39 @@ def test_api_run_makes_the_numbers_table_mirror_the_site(data_dir, fake_sources,
     raw, _ = ingest.load_collected(data_dir)
     assert len(raw["the_numbers"]) == len(frozen_raw["the_numbers"]) - 1
     assert fake_sources["gone_url"] not in set(raw["the_numbers"]["url"])
+
+
+def test_api_run_only_contacts_the_sources_listed_in_live_sources(
+    data_dir, fake_sources, monkeypatch, frozen_raw
+):
+    def must_not_be_called(*args, **kwargs):
+        raise AssertionError("this source is not in live_sources")
+
+    monkeypatch.setattr(ingest, "fetch_the_numbers", must_not_be_called)
+    monkeypatch.setattr(ingest, "fetch_rotten_tomatoes", must_not_be_called)
+    config = replace(load_config(), live_sources=["tmdb"])
+
+    pipeline.run("api", data_dir, config)
+
+    raw, attempts = ingest.load_collected(data_dir)
+    assert raw["tmdb"]["tmdb_id"].eq(NEW_TMDB_ID).sum() == 1  # TMDB was refreshed
+    assert len(raw["the_numbers"]) == len(frozen_raw["the_numbers"])  # kept as it was
+    assert attempts.empty
+
+
+def test_api_run_keeps_the_previous_numbers_table_when_the_site_refuses(
+    data_dir, fake_sources, monkeypatch, frozen_raw
+):
+    def refuse(*args, **kwargs):
+        raise SourceError("https://numbers.example.com answered HTTP 403", 403)
+
+    monkeypatch.setattr(ingest, "fetch_the_numbers", refuse)
+
+    master = pd.read_csv(pipeline.run("api", data_dir), low_memory=False)
+
+    raw, _ = ingest.load_collected(data_dir)
+    assert len(raw["the_numbers"]) == len(frozen_raw["the_numbers"])
+    assert master["tmdb_tmdb_id"].eq(NEW_TMDB_ID).any()  # the rest of the run went on
 
 
 def test_api_run_is_idempotent(data_dir, fake_sources):

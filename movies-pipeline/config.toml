@@ -14,6 +14,11 @@ end_year = 2026
 # 100 = the normalized titles must be identical.
 similarity_threshold = 100
 
+[collection]
+# Sources contacted by a live run (--source api). A source removed from this list is not
+# contacted any more: its last collected data is kept as it is.
+live_sources = ["tmdb", "the_numbers", "rotten_tomatoes"]
+
 # How every request to a live source is retried (used by sources/http.py).
 [http]
 # Answers that are worth trying again: too many requests (429), or a server-side problem (5xx).

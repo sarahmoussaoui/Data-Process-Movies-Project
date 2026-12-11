@@ -16,6 +16,7 @@ class Config:
     start_year: int
     end_year: int
     similarity_threshold: float
+    live_sources: list[str]
     http: dict[str, Any]
     sources: dict[str, dict[str, Any]]
 
@@ -35,6 +36,7 @@ def load_config(path: Path | None = None) -> Config:
         start_year=int(raw["date_range"]["start_year"]),
         end_year=int(raw["date_range"]["end_year"]),
         similarity_threshold=float(raw["matching"]["similarity_threshold"]),
+        live_sources=list(raw["collection"]["live_sources"]),
         http=raw["http"],
         sources=raw["sources"],
     )

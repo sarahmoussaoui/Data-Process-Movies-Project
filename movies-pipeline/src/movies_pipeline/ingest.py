@@ -15,6 +15,7 @@ from movies_pipeline import validate
 from movies_pipeline.cleaning.rotten_tomatoes import clean_rotten_tomatoes
 from movies_pipeline.cleaning.tmdb import clean_tmdb
 from movies_pipeline.config import Config
+from movies_pipeline.sources.http import SourceError
 from movies_pipeline.sources.rotten_tomatoes import (
     ATTEMPT_COLUMNS,
     fetch_rotten_tomatoes,
@@ -114,58 +115,75 @@ def collect(
     tmdb_pages: int | None = None,
     rt_requests: int | None = None,
 ) -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
-    """Ask the three live sources for new data and add it to what was collected before.
+    """Ask the live sources for new data and add it to what was collected before.
 
-    Nothing is written here: the caller saves the result once it has been validated.
-    tmdb_pages and rt_requests reduce the amount collected (useful for a quick run).
+    Only the sources listed in live_sources (config.toml) are contacted; the others keep
+    their last collected data. Nothing is written here: the caller saves the result once
+    it has been validated. tmdb_pages and rt_requests reduce the amount collected.
+
+    TMDB is an API with a key: if it fails, the run fails. The two other sources are
+    websites that can refuse automated visits: if one does, a warning is logged, its
+    previous data is kept and the run goes on.
     """
     raw, attempts = load_collected(data_dir)
     settings = config.sources
+    live = config.live_sources
 
     # TMDB: every movie listed again replaces its previous version (votes, popularity).
-    new = fetch_tmdb(
-        config.start_year,
-        config.end_year,
-        read_api_key(settings["tmdb"]["api_key_env"]),
-        settings["tmdb"],
-        max_pages=tmdb_pages,
-    )
-    raw["tmdb"] = merge_with_existing(raw["tmdb"], as_read_from_csv(new), key="tmdb_id")
-    logger.info("collect: %d TMDB rows downloaded, %d in total", len(new), len(raw["tmdb"]))
+    if "tmdb" in live:
+        new = fetch_tmdb(
+            config.start_year,
+            config.end_year,
+            read_api_key(settings["tmdb"]["api_key_env"]),
+            settings["tmdb"],
+            max_pages=tmdb_pages,
+        )
+        raw["tmdb"] = merge_with_existing(raw["tmdb"], as_read_from_csv(new), key="tmdb_id")
+        logger.info("collect: %d TMDB rows downloaded, %d in total", len(new), len(raw["tmdb"]))
 
     # The Numbers is a ranking (the 100 highest-grossing movies of each year), so the lists
     # just downloaded replace the previous ones: a movie that left the ranking leaves the
     # table too. The previous table is only used to avoid visiting known movie pages again.
-    known_titles = dict(
-        zip(raw["the_numbers"]["url"], raw["the_numbers"]["title_url"], strict=True)
-    )
-    previous = len(raw["the_numbers"])
-    new = fetch_the_numbers(
-        config.start_year, config.end_year, settings["the_numbers"], known_titles=known_titles
-    )
-    raw["the_numbers"] = as_read_from_csv(new)
-    logger.info("collect: %d The Numbers rows downloaded (%d before)", len(new), previous)
+    if "the_numbers" in live:
+        known_titles = dict(
+            zip(raw["the_numbers"]["url"], raw["the_numbers"]["title_url"], strict=True)
+        )
+        previous = len(raw["the_numbers"])
+        try:
+            new = fetch_the_numbers(
+                config.start_year,
+                config.end_year,
+                settings["the_numbers"],
+                known_titles=known_titles,
+            )
+        except SourceError as error:
+            logger.warning("collect: The Numbers not refreshed, previous data kept (%s)", error)
+        else:
+            raw["the_numbers"] = as_read_from_csv(new)
+            logger.info("collect: %d The Numbers rows downloaded (%d before)", len(new), previous)
 
     # Rotten Tomatoes: look up the most voted TMDB movies that are still missing.
     # The choice needs the cleaned TMDB table, so the TMDB data is checked first.
-    validate.validate_raw(raw["tmdb"], "tmdb")
-    rotten = raw["rotten_tomatoes"].dropna(how="all")  # old runs saved missing pages as empty rows
-    candidates = select_candidates(
-        clean_tmdb(raw["tmdb"]),
-        clean_rotten_tomatoes(rotten),
-        attempts,
-        settings["rotten_tomatoes"],
-    )
-    new, new_attempts = fetch_rotten_tomatoes(
-        candidates, settings["rotten_tomatoes"], max_requests=rt_requests
-    )
-    raw["rotten_tomatoes"] = merge_with_existing(rotten, as_read_from_csv(new), key="rt_slug")
-    attempts = merge_with_existing(attempts, new_attempts, key="tmdb_id")
-    logger.info(
-        "collect: %d Rotten Tomatoes pages found, %d rows in total, %d movies still to look up",
-        len(new),
-        len(raw["rotten_tomatoes"]),
-        len(candidates) - len(new_attempts),
-    )
+    # (A refusal from the site is handled inside fetch_rotten_tomatoes: it stops early.)
+    if "rotten_tomatoes" in live:
+        validate.validate_raw(raw["tmdb"], "tmdb")
+        rotten = raw["rotten_tomatoes"].dropna(how="all")  # old runs saved empty rows
+        candidates = select_candidates(
+            clean_tmdb(raw["tmdb"]),
+            clean_rotten_tomatoes(rotten),
+            attempts,
+            settings["rotten_tomatoes"],
+        )
+        new, new_attempts = fetch_rotten_tomatoes(
+            candidates, settings["rotten_tomatoes"], max_requests=rt_requests
+        )
+        raw["rotten_tomatoes"] = merge_with_existing(rotten, as_read_from_csv(new), key="rt_slug")
+        attempts = merge_with_existing(attempts, new_attempts, key="tmdb_id")
+        logger.info(
+            "collect: %d Rotten Tomatoes pages found, %d rows in total, %d movies still to look up",
+            len(new),
+            len(raw["rotten_tomatoes"]),
+            len(candidates) - len(new_attempts),
+        )
 
     return raw, attempts
