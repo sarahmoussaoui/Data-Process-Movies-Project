@@ -13,6 +13,8 @@ ingest -> validate -> clean -> merge -> validate -> save
 
 One command builds everything, and it can be re-run safely: running it twice gives exactly the same files as running it once.
 
+**Application online:** <https://movies-2019-2026.streamlit.app>
+
 ## Data sources
 
 | Source                                             | What it provides                                                 | How it was collected                                            |
@@ -240,7 +242,7 @@ The browser opens `http://localhost:8501`. Stop the application with Ctrl+C in t
 | Indicators          | Number of films in each source, four headline indicators with their definitions, films per year, most frequent genres |
 | Box office          | What goes with a high box office, domestic share over time, median box office by genre, highest-grossing films        |
 | Critics vs audience | Agreement between the two scores, gap by genre, films that divide them                                                |
-| Monitoring          | Age of the last collection, what each source answered, drift since the frozen copy, missing values |
+| Monitoring          | Age of the last collection, what each source answered, drift since the frozen copy, missing values                    |
 
 The filters on the left (release years, genres, source) apply to the first three tabs. A banner at the top gives the date of the last collection and turns red when it is older than 72 hours.
 
@@ -248,7 +250,9 @@ The application works from a clean copy of the repository: the analysis table is
 
 The colours (dark theme) are set in `movies-pipeline/app/.streamlit/config.toml`, not in the Python code. The file sits next to the application so that the theme applies wherever the application is started from.
 
-**Online version.** The application is hosted on Streamlit Community Cloud, from the branch `main` of this repository, with `movies-pipeline/app/streamlit_app.py` as its main file.
+**Online version.** <https://movies-2019-2026.streamlit.app>
+
+The application is hosted on Streamlit Community Cloud, from the branch `main` of this repository, with `movies-pipeline/app/streamlit_app.py` as its main file.
 
 - It needs no secret: it only reads the tables stored in Git and never contacts the sources.
 - It installs the packages listed in `movies-pipeline/app/requirements.txt`, a subset of `pyproject.toml` (no test tools, no Evidently). A package added to `pyproject.toml` and used by the application must be added there too; a test checks that the two files give the same version limits.
@@ -266,14 +270,14 @@ python -m movies_pipeline.monitoring --check
 
 Both write `reports/monitoring.json` (a short summary, committed) and `reports/monitoring.html` (the full Evidently page, not committed). With `--check`, the command ends with an error when a blocking check fails.
 
-| Check | What is measured | Threshold | Stops the daily run |
-| --- | --- | --- | --- |
-| Freshness | Age of the last live collection recorded in `data/raw/collection_log.csv` | 72 hours | Yes |
-| Each source still answers | Age of the last collection in which the source answered. A source that is refused keeps its old data while the pipeline goes on | 72 hours per source | Yes |
-| Completeness | Rows downloaded from each source by the last collection | TMDB or The Numbers answering with 0 rows | Yes |
-| Missing values | Share of missing values per column, among the films of its source | None, reported | No |
-| Drift | Distance (Wasserstein, in standard deviations) between today's analysis table and the one rebuilt from the frozen copy, on the seven columns behind the key indicators | 0.1 per column | No |
-| Key indicators | The five KPIs on the frozen copy and today | None, reported | No |
+| Check                     | What is measured                                                                                                                                                       | Threshold                                 | Stops the daily run |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------- |
+| Freshness                 | Age of the last live collection recorded in `data/raw/collection_log.csv`                                                                                              | 72 hours                                  | Yes                 |
+| Each source still answers | Age of the last collection in which the source answered. A source that is refused keeps its old data while the pipeline goes on                                        | 72 hours per source                       | Yes                 |
+| Completeness              | Rows downloaded from each source by the last collection                                                                                                                | TMDB or The Numbers answering with 0 rows | Yes                 |
+| Missing values            | Share of missing values per column, among the films of its source                                                                                                      | None, reported                            | No                  |
+| Drift                     | Distance (Wasserstein, in standard deviations) between today's analysis table and the one rebuilt from the frozen copy, on the seven columns behind the key indicators | 0.1 per column                            | No                  |
+| Key indicators            | The five KPIs on the frozen copy and today                                                                                                                             | None, reported                            | No                  |
 
 - The 72-hour limit is `max_age_hours` in `config.toml`. It leaves room for two missed daily runs before the alert.
 - Rotten Tomatoes may return no page without being broken, once every film has been looked up. It is covered by the "still answers" check instead.
@@ -288,7 +292,7 @@ Two workflows run on GitHub Actions. Their files are in `.github/workflows/`, at
 | Workflow       | When                                                                | What it does                                                                                                    |
 | -------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `tests`        | Every push and every pull request                                   | Installs the project exactly as locked in `uv.lock`, then runs `ruff check`, `ruff format --check` and `pytest` |
-| `refresh data` | Every day at 05:17 UTC, or by hand with the **Run workflow** button | Runs the pipeline with `--source api`, runs the monitoring checks, then commits the refreshed data                                        |
+| `refresh data` | Every day at 05:17 UTC, or by hand with the **Run workflow** button | Runs the pipeline with `--source api`, runs the monitoring checks, then commits the refreshed data              |
 
 The badges at the top of this page show the result of the latest run of each.
 
