@@ -2,6 +2,10 @@
 
 name: tests
 
+defaults:
+  run:
+    working-directory: movies-pipeline
+
 # Run on every push to any branch, and on every pull request.
 on:
   push:
