@@ -1,0 +1,14 @@
+# What the deployed application needs (Streamlit Community Cloud reads this file).
+# It is a subset of the dependencies in pyproject.toml: the application only reads the
+# tables stored in Git, so it needs neither the test tools nor Evidently.
+# Keep the version limits identical to pyproject.toml.
+streamlit
+pandas<3
+numpy
+scipy
+requests
+beautifulsoup4
+lxml
+python-dotenv
+rapidfuzz
+pandera
