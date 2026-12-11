@@ -426,6 +426,52 @@ with tab_monitoring:
             },
         )
 
+    st.subheader("Drift since the reference copy")
+    report = monitoring.read_summary()
+    if report is None:
+        st.info(
+            "The monitoring has not run yet. `python -m movies_pipeline.monitoring` writes "
+            "the summary read here."
+        )
+    else:
+        drift = pd.DataFrame(report["drift"]).T.rename_axis("column").reset_index()
+        drift["state"] = drift["drifted"].map({True: "Drifted", False: "Stable"})
+        left, right = st.columns(2)
+        with left:
+            st.dataframe(
+                drift[["column", "score", "threshold", "state"]],
+                hide_index=True,
+                column_config={
+                    "column": "Column",
+                    "score": st.column_config.NumberColumn("Distance", format="%.3f"),
+                    "threshold": st.column_config.NumberColumn("Alert above", format="%.2f"),
+                    "state": "State",
+                },
+            )
+            st.caption(
+                "Distance between today's values and those of the frozen copy "
+                f"({report['reference']['movies']:,} films against "
+                f"{report['current']['movies']:,} today), in standard deviations of the "
+                "frozen copy. Drift is reported, it does not stop the daily refresh."
+            )
+        with right:
+            indicators = pd.DataFrame(report["kpis"]).T.rename_axis("kpi").reset_index()
+            indicators["kpi"] = indicators["kpi"].str.replace("_", " ").str.capitalize()
+            st.dataframe(
+                indicators,
+                hide_index=True,
+                column_config={
+                    "kpi": "Key indicator",
+                    "reference": st.column_config.NumberColumn("Frozen copy", format="compact"),
+                    "current": st.column_config.NumberColumn("Today", format="compact"),
+                },
+            )
+            st.caption(
+                f"The key indicators on both tables, films of {CONFIG.start_year} to "
+                f"{CONFIG.end_year}. Computed on {report['generated_at'][:16].replace('T', ' ')} "
+                "UTC."
+            )
+
     st.subheader("Missing values")
     missing = monitoring.missing_values(movies_all).reset_index()
     st.dataframe(

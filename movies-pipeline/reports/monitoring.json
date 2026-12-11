@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-12-11T14:39:19+00:00",
+  "max_age_hours": 72.0,
+  "freshness": {
+    "last_run": "2026-12-11T13:09:02+00:00",
+    "age_hours": 1.5,
+    "ok": true
+  },
+  "sources": {
+    "tmdb": {
+      "last_answer": "2026-12-11T13:09:02+00:00",
+      "age_hours": 1.5,
+      "ok": true
+    },
+    "the_numbers": {
+      "last_answer": "2026-12-11T13:09:02+00:00",
+      "age_hours": 1.5,
+      "ok": true
+    },
+    "rotten_tomatoes": {
+      "last_answer": "2026-12-11T13:09:02+00:00",
+      "age_hours": 1.5,
+      "ok": true
+    }
+  },
+  "completeness": {
+    "tmdb": 4000,
+    "the_numbers": 800,
+    "rotten_tomatoes": 121,
+    "empty": [],
+    "ok": true
+  },
+  "missing_share_pct": {
+    "release_date": 0.0,
+    "popularity": 0.0,
+    "vote_average": 0.0,
+    "vote_count": 0.0,
+    "rank": 0.0,
+    "domestic_box_office": 0.0,
+    "international_box_office": 0.0,
+    "worldwide_box_office": 0.0,
+    "domestic_share": 0.0,
+    "genre": 0.0,
+    "director": 0.0,
+    "original_language": 0.0,
+    "summary": 0.0,
+    "critic_reviews_count": 0.0,
+    "critic_score_percentage": 0.0,
+    "audience_score_percentage": 0.0,
+    "is_audience_rating_verified": 0.0,
+    "audience_rating_count": 0.0,
+    "release_date_theaters_month": 0.0,
+    "runtime_hour": 0.0,
+    "runtime_minutes": 0.0
+  },
+  "reference": {
+    "what": "frozen copy (data/frozen)",
+    "movies": 78546
+  },
+  "current": {
+    "what": "analysis table (data/merged)",
+    "movies": 78670
+  },
+  "drift": {
+    "popularity": {
+      "score": 0.0335,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    "vote_average": {
+      "score": 0.0047,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    "vote_count": {
+      "score": 0.0056,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    "worldwide_box_office": {
+      "score": 0.0196,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    "domestic_share": {
+      "score": 0.0224,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    "critic_score_percentage": {
+      "score": 0.0109,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    "audience_score_percentage": {
+      "score": 0.0439,
+      "threshold": 0.1,
+      "drifted": false
+    }
+  },
+  "kpis": {
+    "median_worldwide_box_office": {
+      "reference": 102820576.5,
+      "current": 106074048.0
+    },
+    "votes_box_office_correlation": {
+      "reference": 0.4747,
+      "current": 0.4477
+    },
+    "critics_audience_agreement": {
+      "reference": 0.4347,
+      "current": 0.4251
+    },
+    "median_gap": {
+      "reference": -2.0,
+      "current": -1.0
+    },
+    "large_gap_share": {
+      "reference": 40.1914,
+      "current": 39.8301
+    }
+  }
+}

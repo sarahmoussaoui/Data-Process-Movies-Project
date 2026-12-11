@@ -1,4 +1,7 @@
-"""Watch the data: is it fresh, is every source still answering, what is missing?
+"""Watch the data: is it fresh, is every source still answering, has it drifted?
+
+python -m movies_pipeline.monitoring           write reports/monitoring.html and .json
+python -m movies_pipeline.monitoring --check   same, and exit with code 1 if a check fails
 
 Every live run (--source api) adds one line to data/raw/collection_log.csv: when it ran,
 what each source answered and how many rows it gave. The checks below read that log.
@@ -6,12 +9,50 @@ A website that changes or blocks automated visits raises no error in the analysi
 tables still load, but they silently stop moving. These checks are what makes it visible.
 """
 
+import argparse
+import json
+import logging
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
 
-from movies_pipeline.config import load_config
+from movies_pipeline import ingest, kpis
+from movies_pipeline.analysis.common import ANALYSIS_FILE
+from movies_pipeline.cleaning.rotten_tomatoes import clean_rotten_tomatoes
+from movies_pipeline.cleaning.the_numbers import clean_the_numbers
+from movies_pipeline.cleaning.tmdb import clean_tmdb
+from movies_pipeline.config import PROJECT_ROOT, Config, load_config
+from movies_pipeline.matching.master import build_analysis_table, build_master
+
+logger = logging.getLogger("movies_pipeline")
+
+REPORTS_DIR = PROJECT_ROOT / "reports"
+SUMMARY_FILE = "monitoring.json"  # short summary, committed
+PAGE_FILE = "monitoring.html"  # full Evidently page, not committed
+
+# Columns behind the key indicators: these are the ones watched for drift.
+DRIFT_COLUMNS = [
+    "popularity",
+    "vote_average",
+    "vote_count",
+    "worldwide_box_office",
+    "domestic_share",
+    "critic_score_percentage",
+    "audience_score_percentage",
+]
+# A distance between the two distributions, in standard deviations of the reference:
+# larger = more drift. Evidently flags a column above 0.1.
+DRIFT_METHOD = "wasserstein"
+
+KPIS = {
+    "median_worldwide_box_office": kpis.median_worldwide_box_office,
+    "votes_box_office_correlation": kpis.votes_box_office_correlation,
+    "critics_audience_agreement": kpis.critics_audience_agreement,
+    "median_gap": kpis.median_gap,
+    "large_gap_share": kpis.large_gap_share,
+}
 
 LOG_FILE = "collection_log.csv"
 SOURCES = ["tmdb", "the_numbers", "rotten_tomatoes"]
@@ -213,3 +254,194 @@ def missing_values(table: pd.DataFrame) -> pd.DataFrame:
                 }
             )
     return pd.DataFrame(rows).set_index("column")
+
+
+# ---------------------------------------------------------
+# Drift: has the table moved away from the reference copy?
+# ---------------------------------------------------------
+
+
+def reference_table(data_dir: Path, config: Config) -> pd.DataFrame:
+    """The analysis table rebuilt from the frozen copy: the reference of the drift check.
+
+    The frozen copy is dated and never changes, and the figures of the project were first
+    validated on it. Comparing today's table with it asks: are the indicators still
+    computed on data that looks like the data they were validated on?
+    """
+    raw = ingest.load_frozen(data_dir)
+    master = build_master(
+        clean_tmdb(raw["tmdb"]),
+        clean_the_numbers(raw["the_numbers"]),
+        clean_rotten_tomatoes(raw["rotten_tomatoes"]),
+        threshold=config.similarity_threshold,
+    )
+    return build_analysis_table(master)
+
+
+def drift_report(reference: pd.DataFrame, current: pd.DataFrame, html_path: Path) -> dict:
+    """Run Evidently on the watched columns, save the HTML page, return drift per column."""
+    # Imported here because Evidently takes several seconds to load, and this module is
+    # also imported by the pipeline and the application, which do not need it.
+    from evidently import Report
+    from evidently.presets import DataDriftPreset, DataSummaryPreset
+
+    # The method is chosen explicitly. Left alone, Evidently picks a test according to the
+    # number of rows, and the meaning of the score changes with it (a p-value is "drift
+    # when small", a distance is "drift when large").
+    report = Report(
+        [DataDriftPreset(columns=DRIFT_COLUMNS, method=DRIFT_METHOD), DataSummaryPreset()]
+    )
+    snapshot = report.run(current[DRIFT_COLUMNS], reference[DRIFT_COLUMNS])
+    html_path.parent.mkdir(parents=True, exist_ok=True)
+    snapshot.save_html(str(html_path))
+
+    drifted = {}
+    for metric in snapshot.dict()["metrics"]:
+        settings = metric.get("config", {})
+        if str(settings.get("type", "")).endswith("ValueDrift"):
+            value, threshold = float(metric["value"]), float(settings["threshold"])
+            drifted[settings["column"]] = {
+                "score": round(value, 4),
+                "threshold": threshold,
+                "drifted": value > threshold,
+            }
+    return drifted
+
+
+def _number(value) -> float | None:
+    """A plain number for the JSON summary; None when there is no value."""
+    return None if pd.isna(value) else float(value)
+
+
+def kpi_values(table: pd.DataFrame, start_year: int, end_year: int) -> dict:
+    """The key indicators on the movies released between the two years. None = no value."""
+    movies = table[table["year"].between(start_year, end_year)]
+    values = {}
+    for name, kpi in KPIS.items():
+        value = kpi(movies)
+        values[name] = None if pd.isna(value) else round(value, 4)
+    return values
+
+
+# ---------------------------------------------------------
+# The whole monitoring, as one command
+# ---------------------------------------------------------
+
+
+def run(
+    data_dir: Path | None = None,
+    reports_dir: Path = REPORTS_DIR,
+    now: datetime | None = None,
+    reference: pd.DataFrame | None = None,
+    config: Config | None = None,
+) -> dict:
+    """Compute every check, write reports/monitoring.html and reports/monitoring.json.
+
+    reference is the table the current one is compared with (rebuilt from the frozen copy
+    when not given).
+    """
+    config = config or load_config()
+    data_dir = Path(data_dir) if data_dir is not None else config.data_dir
+    reports_dir = Path(reports_dir)
+    now = now or datetime.now(UTC)
+    limit = float(config.monitoring["max_age_hours"])
+
+    log = read_log(data_dir)
+    current = pd.read_csv(data_dir / "merged" / ANALYSIS_FILE, low_memory=False)
+    if reference is None:
+        reference = reference_table(data_dir, config)
+
+    # Only the sources a live run contacts are expected to answer.
+    by_source = source_freshness(log, now, limit)
+    sources = {
+        source: {
+            "last_answer": by_source.loc[source, "last_answer"],
+            "age_hours": _number(by_source.loc[source, "age_hours"]),
+            "ok": bool(by_source.loc[source, "ok"]),
+        }
+        for source in SOURCES
+        if source in config.live_sources
+    }
+    missing = missing_values(current)["missing_share"]
+    reference_kpis = kpi_values(reference, config.start_year, config.end_year)
+    current_kpis = kpi_values(current, config.start_year, config.end_year)
+
+    summary = {
+        "generated_at": now.astimezone(UTC).isoformat(timespec="seconds"),
+        "max_age_hours": limit,
+        "freshness": freshness(log, now, limit),
+        "sources": sources,
+        "completeness": completeness(log),
+        "missing_share_pct": {column: float(share) for column, share in missing.items()},
+        "reference": {"what": "frozen copy (data/frozen)", "movies": len(reference)},
+        "current": {"what": "analysis table (data/merged)", "movies": len(current)},
+        "drift": drift_report(reference, current, reports_dir / PAGE_FILE),
+        "kpis": {
+            name: {"reference": reference_kpis[name], "current": current_kpis[name]}
+            for name in KPIS
+        },
+    }
+    (reports_dir / SUMMARY_FILE).write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    return summary
+
+
+def read_summary(reports_dir: Path = REPORTS_DIR) -> dict | None:
+    """The last monitoring summary, or None when the monitoring never ran."""
+    path = Path(reports_dir) / SUMMARY_FILE
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def failed_checks(summary: dict) -> list[str]:
+    """The checks that must stop the scheduled workflow. Drift is reported, not blocking."""
+    problems = []
+    fresh, limit = summary["freshness"], summary["max_age_hours"]
+    if fresh["last_run"] is None:
+        problems.append("no live collection has been recorded")
+    elif not fresh["ok"]:
+        problems.append(
+            f"data is stale: the last collection is {fresh['age_hours']} h old (limit {limit:g} h)"
+        )
+    else:
+        # A source can stop answering while the pipeline keeps running on its old data.
+        for source, state in summary["sources"].items():
+            if state["ok"]:
+                continue
+            name = SOURCE_NAMES[source]
+            if state["last_answer"] is None:
+                problems.append(f"{name} has never answered")
+            else:
+                problems.append(
+                    f"{name} has not answered for {state['age_hours']} h (limit {limit:g} h)"
+                )
+    for source in summary["completeness"]["empty"]:
+        problems.append(f"{SOURCE_NAMES[source]} answered with no row: its page may have changed")
+    return problems
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Monitor the collected data.")
+    parser.add_argument("--check", action="store_true", help="exit with code 1 if a check fails")
+    args = parser.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+
+    summary = run()
+    logger.info("freshness: %s", summary["freshness"])
+    for source, state in summary["sources"].items():
+        logger.info("source %s: %s", source, state)
+    logger.info("completeness: %s", summary["completeness"])
+    for column, result in summary["drift"].items():
+        logger.info("drift %s: %s", column, result)
+    for name, values in summary["kpis"].items():
+        logger.info("kpi %s: %s", name, values)
+
+    problems = failed_checks(summary)
+    for problem in problems:
+        logger.error("CHECK FAILED: %s", problem)
+    if args.check and problems:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -8,8 +8,10 @@ on:
   workflow_dispatch: # adds a "Run workflow" button on GitHub
 
 # This workflow commits the refreshed data, so it needs the right to write to the repository.
+# It also opens an issue when a run fails, so it needs the right to write issues.
 permissions:
   contents: write
+  issues: write
 
 # The project is in the folder movies-pipeline, not at the root of the repository:
 # every "run" step below is executed from that folder.
@@ -34,18 +36,49 @@ jobs:
       # The Numbers: the 8 yearly lists, plus the pages of movies never seen before.
       # Rotten Tomatoes: at most 200 requests, 2 seconds apart.
       - name: Collect new data and rebuild the tables
+        id: collect
         run: uv run python -m movies_pipeline.pipeline --source api --tmdb-pages 25 --rt-requests 200
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
 
-      - name: Commit the refreshed data, if it changed
+      # Stale data, a source that stopped answering, or a scraper that returns nothing:
+      # the run turns red and GitHub sends an email. Drift is reported, not blocking.
+      - name: Monitor the data (fails the run if a check fails)
+        run: uv run python -m movies_pipeline.monitoring --check
+
+      # "if: always()" = also when the monitoring step failed: that morning is exactly
+      # when the page and the summary are needed.
+      - name: Keep the full monitoring page for 14 days
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: monitoring-report
+          path: movies-pipeline/reports/monitoring.html
+          retention-days: 14
+
+      # Not when the collection itself failed: its tables were not rebuilt.
+      - name: Commit the data and the monitoring summary, if they changed
+        if: always() && steps.collect.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw data/merged/df_for_analysis.csv
+          git add data/raw data/merged/df_for_analysis.csv reports/monitoring.json
           if git diff --cached --quiet; then
             echo "No new data."
           else
             git commit -m "Refresh data $(date -u +%F)"
             git push
           fi
+
+      # GitHub emails a failed scheduled run to one person only (the last one who edited
+      # the schedule). An issue reaches everyone who follows the repository.
+      - name: Open an issue when the run failed, so that the whole group is told
+        if: failure()
+        run: |
+          gh issue create \
+            --title "refresh data failed on $(date -u +%F)" \
+            --body "The daily refresh failed. Read the CHECK FAILED or error line in the log: $RUN_URL"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
