@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "movies-pipeline"
 version = "0.1.0"
 description = "Pipeline that collects, cleans and merges movie data from TMDB, The Numbers and Rotten Tomatoes."
-requires-python = ">=3.11"
+requires-python = ">=3.11.1"
 dependencies = [
     "pandas<3",
     "numpy",
@@ -20,6 +20,7 @@ dependencies = [
     "matplotlib",
     "seaborn",
     "streamlit",
+    "evidently",
 ]
 
 [dependency-groups]

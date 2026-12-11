@@ -27,7 +27,7 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## Install
 
-Requires Python 3.11 or later and Git.
+Requires Python 3.11.1 or later and Git. Python 3.11.0 itself has a bug that stops the monitoring library (Evidently) from loading.
 
 ```text
 git clone https://github.com/sarahmoussaoui/Data-Process-Movies-Project
@@ -240,13 +240,39 @@ The browser opens `http://localhost:8501`. Stop the application with Ctrl+C in t
 | Indicators          | Number of films in each source, four headline indicators with their definitions, films per year, most frequent genres |
 | Box office          | What goes with a high box office, domestic share over time, median box office by genre, highest-grossing films        |
 | Critics vs audience | Agreement between the two scores, gap by genre, films that divide them                                                |
-| Monitoring          | Age of the last collection, what each source answered, missing values                                                 |
+| Monitoring          | Age of the last collection, what each source answered, drift since the frozen copy, missing values |
 
 The filters on the left (release years, genres, source) apply to the first three tabs. A banner at the top gives the date of the last collection and turns red when it is older than 72 hours.
 
 The application works from a clean copy of the repository: the analysis table is stored in Git and refreshed every day by the scheduled workflow. After a refresh, run `git pull` and start the application again.
 
 The colours (dark theme) are set in `movies-pipeline/.streamlit/config.toml`, not in the Python code.
+
+## Monitoring
+
+A broken scraper raises no error in the application: the page still loads, with figures that silently stop moving. The monitoring makes that visible. From the folder `movies-pipeline`:
+
+```text
+python -m movies_pipeline.monitoring
+python -m movies_pipeline.monitoring --check
+```
+
+Both write `reports/monitoring.json` (a short summary, committed) and `reports/monitoring.html` (the full Evidently page, not committed). With `--check`, the command ends with an error when a blocking check fails.
+
+| Check | What is measured | Threshold | Stops the daily run |
+| --- | --- | --- | --- |
+| Freshness | Age of the last live collection recorded in `data/raw/collection_log.csv` | 72 hours | Yes |
+| Each source still answers | Age of the last collection in which the source answered. A source that is refused keeps its old data while the pipeline goes on | 72 hours per source | Yes |
+| Completeness | Rows downloaded from each source by the last collection | TMDB or The Numbers answering with 0 rows | Yes |
+| Missing values | Share of missing values per column, among the films of its source | None, reported | No |
+| Drift | Distance (Wasserstein, in standard deviations) between today's analysis table and the one rebuilt from the frozen copy, on the seven columns behind the key indicators | 0.1 per column | No |
+| Key indicators | The five KPIs on the frozen copy and today | None, reported | No |
+
+- The 72-hour limit is `max_age_hours` in `config.toml`. It leaves room for two missed daily runs before the alert.
+- Rotten Tomatoes may return no page without being broken, once every film has been looked up. It is covered by the "still answers" check instead.
+- Drift does not stop the run: the table grows every day, so its distributions are expected to move. A drifted column is a reason to read the figures again, not a broken pipeline.
+
+**What a red `refresh data` run means, and who is told.** The step "Monitor the data" failed: read its `CHECK FAILED` line in the run's log. The data collected that morning and the monitoring summary are still committed, and the full page can be downloaded from the run's **Artifacts** for 14 days. GitHub emails a failed scheduled run to one person only: the last one who edited the schedule in `refresh.yml`. So that the whole group is told, the workflow also opens an issue named `refresh data failed on <date>`, which reaches everyone who follows the repository. The same checks are shown in the **Monitoring** tab of the application, and the `refresh data` badge at the top of this page turns red.
 
 ## Automation
 
@@ -255,7 +281,7 @@ Two workflows run on GitHub Actions. Their files are in `.github/workflows/`, at
 | Workflow       | When                                                                | What it does                                                                                                    |
 | -------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `tests`        | Every push and every pull request                                   | Installs the project exactly as locked in `uv.lock`, then runs `ruff check`, `ruff format --check` and `pytest` |
-| `refresh data` | Every day at 05:17 UTC, or by hand with the **Run workflow** button | Runs the pipeline with `--source api`, then commits the refreshed data                                          |
+| `refresh data` | Every day at 05:17 UTC, or by hand with the **Run workflow** button | Runs the pipeline with `--source api`, runs the monitoring checks, then commits the refreshed data                                        |
 
 The badges at the top of this page show the result of the latest run of each.
 
@@ -265,7 +291,7 @@ The badges at the top of this page show the result of the latest run of each.
 - The Numbers: the 8 yearly lists, and the page of each movie never seen before;
 - Rotten Tomatoes: the most voted movies still missing, at most 200 requests, 2 seconds apart.
 
-Each run adds one line to `data/raw/collection_log.csv`: when it ran, what each source answered and how many rows it gave. If the data passes validation, the workflow commits `data/raw/` and `data/merged/df_for_analysis.csv` as `Refresh data <date>`, signed `github-actions[bot]`. If nothing changed, it commits nothing. If validation fails or TMDB cannot be reached, nothing is committed, the run is marked as failed and GitHub sends an email.
+Each run adds one line to `data/raw/collection_log.csv`: when it ran, what each source answered and how many rows it gave. If the data passes validation, the monitoring checks run, then the workflow commits `data/raw/`, `data/merged/df_for_analysis.csv` and `reports/monitoring.json` as `Refresh data <date>`, signed `github-actions[bot]`. If validation fails or TMDB cannot be reached, nothing is committed. If a monitoring check fails, the data is committed anyway. In both cases the run is marked as failed and an issue is opened (see Monitoring).
 
 The TMDB key is a repository secret named `TMDB_API_KEY` (Settings > Secrets and variables > Actions). It is never written in a file.
 
@@ -301,9 +327,10 @@ movies-pipeline/
     pipeline.py               runs every stage, in order
     kpis.py                   the key indicators (KPIs), one tested function each
     analysis/                 detailed indicators behind the notebooks and the application
-    monitoring.py             collection log, freshness, completeness, missing values
+    monitoring.py             collection log, freshness, completeness, drift, blocking checks
   app/streamlit_app.py        the application
   .streamlit/config.toml      appearance of the application (dark theme)
+  reports/                    monitoring summary (in Git) and full Evidently page (generated)
   tests/                      automatic checks of the code
   notebooks/                  figures and commentary, built on the indicators
   data/frozen/                dated copy of the collected data (in Git)

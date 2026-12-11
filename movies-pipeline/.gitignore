@@ -18,3 +18,7 @@ data/merged/*
 # - data/raw/ : what the live runs collected so far, and the Rotten Tomatoes look-ups
 # - the analysis table, read by the notebooks and the application
 !data/merged/df_for_analysis.csv
+
+# Monitoring: the full Evidently page is large and changes every day, so it is not committed.
+# The small JSON summary next to it (reports/monitoring.json) is committed.
+reports/monitoring.html
