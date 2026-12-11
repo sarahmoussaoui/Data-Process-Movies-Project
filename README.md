@@ -246,7 +246,14 @@ The filters on the left (release years, genres, source) apply to the first three
 
 The application works from a clean copy of the repository: the analysis table is stored in Git and refreshed every day by the scheduled workflow. After a refresh, run `git pull` and start the application again.
 
-The colours (dark theme) are set in `movies-pipeline/.streamlit/config.toml`, not in the Python code.
+The colours (dark theme) are set in `movies-pipeline/app/.streamlit/config.toml`, not in the Python code. The file sits next to the application so that the theme applies wherever the application is started from.
+
+**Online version.** The application is hosted on Streamlit Community Cloud, from the branch `main` of this repository, with `movies-pipeline/app/streamlit_app.py` as its main file.
+
+- It needs no secret: it only reads the tables stored in Git and never contacts the sources.
+- It installs the packages listed in `movies-pipeline/app/requirements.txt`, a subset of `pyproject.toml` (no test tools, no Evidently). A package added to `pyproject.toml` and used by the application must be added there too; a test checks that the two files give the same version limits.
+- It restarts by itself after every push to `main`, so the daily refresh also updates the online version.
+- After a period without visitors the host puts it to sleep: the first visitor presses a button and waits about a minute.
 
 ## Monitoring
 
@@ -329,7 +336,8 @@ movies-pipeline/
     analysis/                 detailed indicators behind the notebooks and the application
     monitoring.py             collection log, freshness, completeness, drift, blocking checks
   app/streamlit_app.py        the application
-  .streamlit/config.toml      appearance of the application (dark theme)
+  app/.streamlit/config.toml  appearance of the application (dark theme)
+  app/requirements.txt        packages installed by the online version
   reports/                    monitoring summary (in Git) and full Evidently page (generated)
   tests/                      automatic checks of the code
   notebooks/                  figures and commentary, built on the indicators
