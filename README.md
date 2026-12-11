@@ -3,6 +3,7 @@
 # Movies pipeline
 
 ![tests](https://github.com/sarahmoussaoui/Data-Process-Movies-Project/actions/workflows/tests.yml/badge.svg)
+![refresh data](https://github.com/sarahmoussaoui/Data-Process-Movies-Project/actions/workflows/refresh.yml/badge.svg)
 
 A data pipeline that cleans, validates and merges movie data from three sources (TMDB, The Numbers and Rotten Tomatoes) into one table with one row per movie, used to study box-office results and critic and audience ratings for films released from 2019 to 2026.
 
@@ -30,8 +31,10 @@ Requires Python 3.11 or later and Git.
 
 ```text
 git clone https://github.com/sarahmoussaoui/Data-Process-Movies-Project
-cd movies-pipeline
+cd Data-Process-Movies-Project/movies-pipeline
 ```
+
+The project is in the folder `movies-pipeline`: every command of this README is run from there.
 
 Windows:
 
@@ -39,7 +42,7 @@ Windows:
 python -m venv venv
 venv\Scripts\activate
 python -m pip install --upgrade pip
-pip install -e ".[dev]"
+pip install -e . --group dev
 ```
 
 macOS / Linux:
@@ -48,10 +51,10 @@ macOS / Linux:
 python3 -m venv venv
 source venv/bin/activate
 python -m pip install --upgrade pip
-pip install -e ".[dev]"
+pip install -e . --group dev
 ```
 
-`pip install -e ".[dev]"` installs the project, the packages it needs and the development tools (pytest, ruff, Jupyter), all listed in `pyproject.toml`.
+`pip install -e . --group dev` installs the project, the packages it needs and the development tools (pytest, ruff, Jupyter), all listed in `pyproject.toml`.
 
 ## Run the pipeline
 
@@ -107,9 +110,11 @@ If the data is invalid, the pipeline lists the problems, writes no output table 
 
 - **TMDB**: reads the movie lists again; a movie already known is replaced by its latest version (votes, popularity).
 - **The Numbers**: reads the yearly lists again and replaces the stored ones, so the table always holds the 100 highest-grossing movies of each year, as on the site; the page of a movie is visited only the first time the movie appears.
-- **Rotten Tomatoes**: looks up the most voted TMDB movies that are still missing, at most 300 requests per run, 2 seconds apart. Every look-up is remembered, found or not, so the same page is not requested again for 30 days. When the page found is not a film of the expected year, the address with the year (`/m/joker_2019`) is tried as well.
+- **Rotten Tomatoes**: looks up the most voted TMDB movies that are still missing, at most 300 requests per run (200 in the scheduled run), 2 seconds apart. Every look-up is remembered, found or not, so the same page is not requested again for 30 days. When the page found is not a film of the expected year, the address with the year (`/m/joker_2019`) is tried as well.
 
-Every request has a timeout and is checked; a temporary failure is retried three times. The limits are in `config.toml`.
+Every request has a timeout and is checked; a temporary failure is retried three times. The limits, the answers that are retried and the list of sources contacted (`live_sources`) are in `config.toml`.
+
+TMDB is an API with a key: if it fails, the run fails. The two other sources are websites that can refuse automated visits: if one does, a warning is logged, its previous data is kept and the run goes on.
 
 Both commands can be re-run safely: the same input always gives the same files, and a live run never duplicates a movie.
 
@@ -124,7 +129,7 @@ Both commands can be re-run safely: the same input always gives the same files, 
 | `data/merged/df_for_analysis.csv`            | The same rows with only the columns used for analysis                                                |
 | `data/raw/`                                  | Raw data collected by live runs, and the list of Rotten Tomatoes look-ups (only with `--source api`) |
 
-These files are rebuilt by the pipeline, so they are not stored in Git.
+The cleaned sources and the master table are rebuilt by the pipeline, so they are not stored in Git. Two things are stored, because the scheduled run needs them (see Automation): `data/raw/`, which is the memory of what was collected so far, and `data/merged/df_for_analysis.csv`, which the notebooks and the application read.
 
 ## How movies are matched
 
@@ -208,9 +213,36 @@ ruff format
 
 The tests cover the cleaning rules, title normalization and matching, the validation schemas, the three collectors (against fake sources, so no internet is needed), the whole pipeline (offline, re-run, invalid input) and every indicator (on small tables where the result can be checked by hand). One group of tests rebuilds the master table from the frozen copy and compares it with the reference numbers of that copy.
 
+## Automation
+
+Two workflows run on GitHub Actions. Their files are in `.github/workflows/`, at the root of the repository, and their results are in the **Actions** tab.
+
+| Workflow       | When                                                                | What it does                                                                                                    |
+| -------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `tests`        | Every push and every pull request                                   | Installs the project exactly as locked in `uv.lock`, then runs `ruff check`, `ruff format --check` and `pytest` |
+| `refresh data` | Every day at 05:17 UTC, or by hand with the **Run workflow** button | Runs the pipeline with `--source api`, then commits the refreshed data                                          |
+
+The badges at the top of this page show the result of the latest run of each.
+
+**The daily refresh** collects, in 10 to 15 minutes:
+
+- TMDB: the 500 most popular movies of each release year (200 requests);
+- The Numbers: the 8 yearly lists, and the page of each movie never seen before;
+- Rotten Tomatoes: the most voted movies still missing, at most 200 requests, 2 seconds apart.
+
+If the data passes validation, the workflow commits `data/raw/` and `data/merged/df_for_analysis.csv` as `Refresh data <date>`, signed `github-actions[bot]`. If nothing changed, it commits nothing. If validation fails or TMDB cannot be reached, nothing is committed, the run is marked as failed and GitHub sends an email.
+
+The TMDB key is a repository secret named `TMDB_API_KEY` (Settings > Secrets and variables > Actions). It is never written in a file.
+
+**Working with the repository:**
+
+- The refresh commits to `main` every morning: pull before starting to work.
+- Changes go through a branch and a pull request, merged once the `tests` check is green. Each pull request closes an issue, and issues are grouped in milestones.
+- After a change to `pyproject.toml`, regenerate the lock file with `pip install uv` then `uv lock`, and commit `uv.lock`.
+
 ## Settings
 
-`config.toml` holds the settings that are not secret: data folder, range of release years, matching threshold, addresses of the sources.
+`config.toml` holds the settings that are not secret: data folder, range of release years, matching threshold, sources contacted by a live run, retry rules for requests, addresses and limits of each source.
 
 - The data folder can be changed with the `DATA_DIR` environment variable.
 - The TMDB API key is not needed to run the pipeline on the frozen copy. For a live run, create a file named `.env` at the project root containing the line `TMDB_API_KEY=your_key`. This file is never committed. A free key is available from the [TMDB API settings](https://www.themoviedb.org/settings/api).
@@ -218,10 +250,12 @@ The tests cover the cleaning rules, title normalization and matching, the valida
 ## Project structure
 
 ```text
+README.md
+.github/workflows/            what GitHub runs: tests.yml, refresh.yml
 movies-pipeline/
   pyproject.toml              what the project needs
+  uv.lock                     exact versions, used by GitHub
   config.toml                 settings
-  README.md
   src/movies_pipeline/
     config.py                 reads config.toml
     ingest.py                 reads the frozen copy, or collects and merges new data
@@ -234,8 +268,8 @@ movies-pipeline/
   tests/                      automatic checks of the code
   notebooks/                  figures and commentary, built on the indicators
   data/frozen/                dated copy of the collected data (in Git)
-  data/raw/                   data collected by live runs (generated)
+  data/raw/                   data collected by live runs (in Git, refreshed daily)
   data/processed/             cleaned sources (generated)
-  data/merged/                merged tables (generated)
+  data/merged/                merged tables (generated; the analysis table is in Git)
   docs/                       data inventory
 ```
