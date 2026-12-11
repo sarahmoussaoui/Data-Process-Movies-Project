@@ -2,6 +2,8 @@
 
 # Movies pipeline
 
+![tests](https://github.com/sarahmoussaoui/Data-Process-Movies-Project/actions/workflows/tests.yml/badge.svg)
+
 A data pipeline that cleans, validates and merges movie data from three sources (TMDB, The Numbers and Rotten Tomatoes) into one table with one row per movie, used to study box-office results and critic and audience ratings for films released from 2019 to 2026.
 
 ```text
