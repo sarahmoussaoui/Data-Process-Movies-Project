@@ -1,0 +1,17 @@
+# Appearance of the application: colours and fonts, read by Streamlit at start.
+# Dark theme. The chart colours are stepped for a dark surface and checked for
+# colour-blind readers; they are used in this fixed order.
+
+[theme]
+base = "dark"
+primaryColor = "#338ced"
+backgroundColor = "#0b0b0b"
+secondaryBackgroundColor = "#191919"
+textColor = "#efefef"
+font = "sans-serif"
+baseRadius = "medium"
+chartCategoricalColors = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"]
+
+# The application runs on the local machine: the "Deploy" button is hidden.
+[client]
+toolbarMode = "minimal"

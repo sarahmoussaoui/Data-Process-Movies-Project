@@ -206,6 +206,7 @@ def test_a_refusal_from_the_site_stops_the_run_and_is_not_recorded_as_not_found(
 
     assert len(movies) == 0
     assert len(attempts) == 0
+    assert attempts.attrs["refused"]
 
 
 # ---------------------------------------------------------

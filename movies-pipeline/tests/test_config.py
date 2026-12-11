@@ -12,6 +12,7 @@ def test_load_config_reads_the_project_settings(monkeypatch):
     assert config.start_year <= config.end_year
     assert 0 < config.similarity_threshold <= 100
     assert set(config.live_sources) <= {"tmdb", "the_numbers", "rotten_tomatoes"}
+    assert config.monitoring["max_age_hours"] > 0
     assert set(config.http) == {"retry_status_codes", "attempts", "wait_seconds"}
 
 

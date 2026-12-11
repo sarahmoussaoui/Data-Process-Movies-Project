@@ -19,6 +19,10 @@ similarity_threshold = 100
 # contacted any more: its last collected data is kept as it is.
 live_sources = ["tmdb", "the_numbers", "rotten_tomatoes"]
 
+[monitoring]
+# Older than this, the last collection is called stale: the daily refresh may be broken.
+max_age_hours = 72
+
 # How every request to a live source is retried (used by sources/http.py).
 [http]
 # Answers that are worth trying again: too many requests (429), or a server-side problem (5xx).

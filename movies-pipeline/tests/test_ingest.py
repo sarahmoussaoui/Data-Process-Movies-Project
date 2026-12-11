@@ -193,6 +193,32 @@ def test_api_run_keeps_the_previous_numbers_table_when_the_site_refuses(
     assert master["tmdb_tmdb_id"].eq(NEW_TMDB_ID).any()  # the rest of the run went on
 
 
+def test_api_run_adds_one_line_to_the_collection_log(data_dir, fake_sources):
+    from datetime import UTC, datetime
+
+    from movies_pipeline import monitoring
+
+    pipeline.run("api", data_dir, now=datetime(2026, 12, 10, 5, 17, tzinfo=UTC))
+    pipeline.run("api", data_dir, now=datetime(2026, 12, 11, 5, 17, tzinfo=UTC))
+
+    log = monitoring.read_log(data_dir)
+    assert len(log) == 2
+    assert log["tmdb_status"].tolist() == ["ok", "ok"]
+    assert log["tmdb_downloaded"].tolist() == [2, 2]
+    assert log["rotten_tomatoes_found"].tolist() == [1, 0]  # found the first day, known the second
+    assert (log["master_rows"] > 1000).all()
+
+
+def test_runs_from_the_frozen_copy_or_from_raw_are_not_logged(data_dir, fake_sources):
+    from movies_pipeline import monitoring
+
+    pipeline.run("frozen", data_dir)
+    pipeline.run("api", data_dir)
+    pipeline.run("raw", data_dir)
+
+    assert len(monitoring.read_log(data_dir)) == 1
+
+
 def test_api_run_is_idempotent(data_dir, fake_sources):
     first = pipeline.run("api", data_dir).read_bytes()
     first_raw = (data_dir / "raw" / ingest.FROZEN_FILES["tmdb"]).read_bytes()
