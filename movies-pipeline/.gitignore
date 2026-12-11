@@ -11,7 +11,10 @@ venv/
 # Secrets
 .env
 
-# Generated data: rebuilt by the pipeline, never committed
-data/raw/
+# Generated data, rebuilt by the pipeline and never committed...
 data/processed/
-data/merged/
+data/merged/*
+# ...except what the scheduled workflow refreshes and commits (TP3):
+# - data/raw/ : what the live runs collected so far, and the Rotten Tomatoes look-ups
+# - the analysis table, read by the notebooks and the application
+!data/merged/df_for_analysis.csv
