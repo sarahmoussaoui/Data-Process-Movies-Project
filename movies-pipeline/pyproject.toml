@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Pipeline that collects, cleans and merges movie data from TMDB, The Numbers and Rotten Tomatoes."
 requires-python = ">=3.11"
 dependencies = [
-    "pandas",
+    "pandas<3",
     "numpy",
     "scipy",
     "requests",
@@ -19,6 +19,7 @@ dependencies = [
     "pandera",
     "matplotlib",
     "seaborn",
+    "streamlit",
 ]
 
 [dependency-groups]

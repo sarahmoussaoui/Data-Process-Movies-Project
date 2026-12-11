@@ -145,13 +145,14 @@ def fetch_rotten_tomatoes(
 
     Returns two tables: the movies found (one row per page, with the address used and the
     TMDB id it was looked up from), and the look-ups made (found or not), to be remembered.
-    Stops when max_requests is reached, or when the site refuses to answer.
+    Stops when max_requests is reached, or when the site refuses to answer. In that last
+    case the table of look-ups carries the mark attrs["refused"] = True.
     """
     budget = settings["max_requests_per_run"] if max_requests is None else max_requests
     checked_on = (today or date.today()).isoformat()
     delay = settings["request_delay_seconds"]
 
-    movies, attempts, requests_made = [], [], 0
+    movies, attempts, requests_made, refused = [], [], 0, False
     for candidate in candidates.itertuples(index=False):
         if requests_made >= budget:
             break
@@ -177,6 +178,7 @@ def fetch_rotten_tomatoes(
                     movie, slug = dated_movie, dated_slug
         except http.SourceError as error:
             logger.warning("rotten_tomatoes: stopped early, the site refused to answer (%s)", error)
+            refused = True
             break
 
         attempts.append(
@@ -196,4 +198,6 @@ def fetch_rotten_tomatoes(
         requests_made,
         len(movies),
     )
-    return pd.DataFrame(movies), pd.DataFrame(attempts, columns=ATTEMPT_COLUMNS)
+    lookups = pd.DataFrame(attempts, columns=ATTEMPT_COLUMNS)
+    lookups.attrs["refused"] = refused
+    return pd.DataFrame(movies), lookups

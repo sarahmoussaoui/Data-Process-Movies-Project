@@ -10,11 +10,12 @@ ingest -> validate -> clean -> merge -> validate -> save
 import argparse
 import logging
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pandera.errors
 
-from movies_pipeline import ingest, validate
+from movies_pipeline import ingest, monitoring, validate
 from movies_pipeline.cleaning.rotten_tomatoes import clean_rotten_tomatoes
 from movies_pipeline.cleaning.the_numbers import clean_the_numbers
 from movies_pipeline.cleaning.tmdb import clean_tmdb
@@ -40,21 +41,24 @@ def run(
     config: Config | None = None,
     tmdb_pages: int | None = None,
     rt_requests: int | None = None,
+    now: datetime | None = None,
 ) -> Path:
     """Ingest, validate, clean, merge, validate again, save. Returns the path of the master file.
 
     source "frozen" reads the dated copy in data/frozen.
     source "api" asks the live sources for new data and adds it to what is in data/raw.
     source "raw" reads what the live runs collected in data/raw, without contacting any site.
+    now is the time written in the collection log (the current time when not given).
     """
     data_dir = Path(data_dir)
     config = config or load_config()
 
     # 1. Ingest
+    collected = None
     if source == "frozen":
         raw, attempts = ingest.load_frozen(data_dir), None
     elif source == "api":
-        raw, attempts = ingest.collect(data_dir, config, tmdb_pages, rt_requests)
+        raw, attempts, collected = ingest.collect(data_dir, config, tmdb_pages, rt_requests)
     elif source == "raw":
         raw, attempts = ingest.load_collected(data_dir)
     else:
@@ -122,6 +126,12 @@ def run(
     master.to_csv(master_path, index=False)
     build_analysis_table(master).to_csv(merged_dir / ANALYSIS_NAME, index=False)
     logger.info("save: %d rows written to %s", len(master), master_path)
+
+    # A live run that reached this point is recorded: the monitoring reads this log.
+    if collected is not None:
+        monitoring.append_run(
+            data_dir, monitoring.run_record(collected, cleaned, master, now or datetime.now(UTC))
+        )
 
     return master_path
 

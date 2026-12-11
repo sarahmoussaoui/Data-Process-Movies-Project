@@ -114,8 +114,12 @@ def collect(
     config: Config,
     tmdb_pages: int | None = None,
     rt_requests: int | None = None,
-) -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
+) -> tuple[dict[str, pd.DataFrame], pd.DataFrame, dict[str, dict]]:
     """Ask the live sources for new data and add it to what was collected before.
+
+    Returns the three raw tables, the table of Rotten Tomatoes look-ups, and a summary of
+    what happened for each source: its status ("ok", "refused" or "skipped") and how many
+    rows were downloaded. The summary goes to the collection log (see monitoring.py).
 
     Only the sources listed in live_sources (config.toml) are contacted; the others keep
     their last collected data. Nothing is written here: the caller saves the result once
@@ -128,6 +132,11 @@ def collect(
     raw, attempts = load_collected(data_dir)
     settings = config.sources
     live = config.live_sources
+    collected = {
+        "tmdb": {"status": "skipped", "downloaded": 0},
+        "the_numbers": {"status": "skipped", "downloaded": 0},
+        "rotten_tomatoes": {"status": "skipped", "looked_up": 0, "found": 0},
+    }
 
     # TMDB: every movie listed again replaces its previous version (votes, popularity).
     if "tmdb" in live:
@@ -139,6 +148,7 @@ def collect(
             max_pages=tmdb_pages,
         )
         raw["tmdb"] = merge_with_existing(raw["tmdb"], as_read_from_csv(new), key="tmdb_id")
+        collected["tmdb"] = {"status": "ok", "downloaded": len(new)}
         logger.info("collect: %d TMDB rows downloaded, %d in total", len(new), len(raw["tmdb"]))
 
     # The Numbers is a ranking (the 100 highest-grossing movies of each year), so the lists
@@ -157,9 +167,11 @@ def collect(
                 known_titles=known_titles,
             )
         except SourceError as error:
+            collected["the_numbers"]["status"] = "refused"
             logger.warning("collect: The Numbers not refreshed, previous data kept (%s)", error)
         else:
             raw["the_numbers"] = as_read_from_csv(new)
+            collected["the_numbers"] = {"status": "ok", "downloaded": len(new)}
             logger.info("collect: %d The Numbers rows downloaded (%d before)", len(new), previous)
 
     # Rotten Tomatoes: look up the most voted TMDB movies that are still missing.
@@ -179,6 +191,11 @@ def collect(
         )
         raw["rotten_tomatoes"] = merge_with_existing(rotten, as_read_from_csv(new), key="rt_slug")
         attempts = merge_with_existing(attempts, new_attempts, key="tmdb_id")
+        collected["rotten_tomatoes"] = {
+            "status": "refused" if new_attempts.attrs.get("refused") else "ok",
+            "looked_up": len(new_attempts),
+            "found": len(new),
+        }
         logger.info(
             "collect: %d Rotten Tomatoes pages found, %d rows in total, %d movies still to look up",
             len(new),
@@ -186,4 +203,4 @@ def collect(
             len(candidates) - len(new_attempts),
         )
 
-    return raw, attempts
+    return raw, attempts, collected

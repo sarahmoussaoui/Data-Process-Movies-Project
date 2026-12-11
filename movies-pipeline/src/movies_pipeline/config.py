@@ -18,6 +18,7 @@ class Config:
     similarity_threshold: float
     live_sources: list[str]
     http: dict[str, Any]
+    monitoring: dict[str, Any]
     sources: dict[str, dict[str, Any]]
 
 
@@ -38,5 +39,6 @@ def load_config(path: Path | None = None) -> Config:
         similarity_threshold=float(raw["matching"]["similarity_threshold"]),
         live_sources=list(raw["collection"]["live_sources"]),
         http=raw["http"],
+        monitoring=raw["monitoring"],
         sources=raw["sources"],
     )
