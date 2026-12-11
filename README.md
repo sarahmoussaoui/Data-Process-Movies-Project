@@ -182,7 +182,17 @@ A value is empty when the movie is not in the source that provides it.
 
 ## Indicators and notebooks
 
-Each indicator is a function that takes the analysis table and returns a table or a number. Its docstring gives the population and the formula. The notebooks only call these functions, draw the figures and comment them.
+**Key indicators (KPIs).** The five figures quoted in the report and shown at the top of the application are defined in `src/movies_pipeline/kpis.py`, each as a function with a test. Each docstring gives the unit, the population and what is excluded.
+
+| KPI                                            | Function                       | Unit                                   |
+| ---------------------------------------------- | ------------------------------ | -------------------------------------- |
+| Median worldwide box office                    | `median_worldwide_box_office`  | US dollars                             |
+| Link between TMDB votes and box office         | `votes_box_office_correlation` | Spearman correlation, -1 to 1          |
+| Agreement between critics and audience         | `critics_audience_agreement`   | Spearman correlation, -1 to 1          |
+| Median gap between audience and critics        | `median_gap`                   | Points (audience score - critic score) |
+| Films where they differ by more than 20 points | `large_gap_share`              | %                                      |
+
+**Detailed indicators.** The tables behind these figures (by genre, by year, by language) are functions of the package `analysis`. Each takes the analysis table and returns a table or a number; its docstring gives the population and the formula. The notebooks only call these functions, draw the figures and comment them.
 
 | Module (`src/movies_pipeline/analysis/`) | Notebook (`notebooks/`)      | Questions                                                                                                                                     |
 | ---------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -213,6 +223,31 @@ ruff format
 
 The tests cover the cleaning rules, title normalization and matching, the validation schemas, the three collectors (against fake sources, so no internet is needed), the whole pipeline (offline, re-run, invalid input) and every indicator (on small tables where the result can be checked by hand). One group of tests rebuilds the master table from the frozen copy and compares it with the reference numbers of that copy.
 
+## Application
+
+A dashboard in the browser, built with Streamlit. It reads the analysis table written by the pipeline and calls the tested indicator functions: it never collects data while a user waits.
+
+From the folder `movies-pipeline`:
+
+```text
+streamlit run app/streamlit_app.py
+```
+
+The browser opens `http://localhost:8501`. Stop the application with Ctrl+C in the terminal.
+
+| Tab                 | Content                                                                                                               |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Indicators          | Number of films in each source, four headline indicators with their definitions, films per year, most frequent genres |
+| Box office          | What goes with a high box office, domestic share over time, median box office by genre, highest-grossing films        |
+| Critics vs audience | Agreement between the two scores, gap by genre, films that divide them                                                |
+| Monitoring          | Age of the last collection, what each source answered, missing values                                                 |
+
+The filters on the left (release years, genres, source) apply to the first three tabs. A banner at the top gives the date of the last collection and turns red when it is older than 72 hours.
+
+The application works from a clean copy of the repository: the analysis table is stored in Git and refreshed every day by the scheduled workflow. After a refresh, run `git pull` and start the application again.
+
+The colours (dark theme) are set in `movies-pipeline/.streamlit/config.toml`, not in the Python code.
+
 ## Automation
 
 Two workflows run on GitHub Actions. Their files are in `.github/workflows/`, at the root of the repository, and their results are in the **Actions** tab.
@@ -230,7 +265,7 @@ The badges at the top of this page show the result of the latest run of each.
 - The Numbers: the 8 yearly lists, and the page of each movie never seen before;
 - Rotten Tomatoes: the most voted movies still missing, at most 200 requests, 2 seconds apart.
 
-If the data passes validation, the workflow commits `data/raw/` and `data/merged/df_for_analysis.csv` as `Refresh data <date>`, signed `github-actions[bot]`. If nothing changed, it commits nothing. If validation fails or TMDB cannot be reached, nothing is committed, the run is marked as failed and GitHub sends an email.
+Each run adds one line to `data/raw/collection_log.csv`: when it ran, what each source answered and how many rows it gave. If the data passes validation, the workflow commits `data/raw/` and `data/merged/df_for_analysis.csv` as `Refresh data <date>`, signed `github-actions[bot]`. If nothing changed, it commits nothing. If validation fails or TMDB cannot be reached, nothing is committed, the run is marked as failed and GitHub sends an email.
 
 The TMDB key is a repository secret named `TMDB_API_KEY` (Settings > Secrets and variables > Actions). It is never written in a file.
 
@@ -264,7 +299,11 @@ movies-pipeline/
     cleaning/                 one module per source
     matching/                 title normalization and master table
     pipeline.py               runs every stage, in order
-    analysis/                 indicators (KPIs): one function each
+    kpis.py                   the key indicators (KPIs), one tested function each
+    analysis/                 detailed indicators behind the notebooks and the application
+    monitoring.py             collection log, freshness, completeness, missing values
+  app/streamlit_app.py        the application
+  .streamlit/config.toml      appearance of the application (dark theme)
   tests/                      automatic checks of the code
   notebooks/                  figures and commentary, built on the indicators
   data/frozen/                dated copy of the collected data (in Git)
