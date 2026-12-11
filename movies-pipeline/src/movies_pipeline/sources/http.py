@@ -6,13 +6,20 @@ Every request has a timeout, every answer is checked, and a temporary failure
 
 import logging
 import time
+from functools import lru_cache
+from typing import Any
 
 import requests
 
+from movies_pipeline.config import load_config
+
 logger = logging.getLogger("movies_pipeline")
 
-# Failures that are worth trying again: too many requests, or a server-side problem.
-RETRY_STATUS_CODES = {429, 500, 502, 503, 504}
+
+@lru_cache(maxsize=1)
+def retry_settings() -> dict[str, Any]:
+    """The [http] section of config.toml, read once (a run can make thousands of requests)."""
+    return load_config().http
 
 
 class SourceError(RuntimeError):
@@ -29,14 +36,21 @@ def get(
     params: dict | None = None,
     headers: dict | None = None,
     timeout: float = 30,
-    attempts: int = 3,
-    wait_seconds: float = 2.0,
+    attempts: int | None = None,
+    wait_seconds: float | None = None,
 ) -> requests.Response:
     """Send a GET request and return the answer, or raise SourceError.
 
+    Which answers are tried again, how many times and with which pause is set in the
+    [http] section of config.toml; attempts and wait_seconds can be overridden here.
     The error message contains the address but never the parameters,
     because the parameters can hold an API key.
     """
+    settings = retry_settings()
+    retry_status_codes = set(settings["retry_status_codes"])
+    attempts = settings["attempts"] if attempts is None else attempts
+    wait_seconds = settings["wait_seconds"] if wait_seconds is None else wait_seconds
+
     for attempt in range(1, attempts + 1):
         status_code = None
         try:
@@ -47,7 +61,7 @@ def get(
             status_code = response.status_code
             if status_code < 400:
                 return response
-            if status_code not in RETRY_STATUS_CODES:
+            if status_code not in retry_status_codes:
                 raise SourceError(f"{url} answered HTTP {status_code}", status_code)
             problem = f"HTTP {status_code}"
 
