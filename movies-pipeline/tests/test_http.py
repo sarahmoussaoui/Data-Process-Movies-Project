@@ -37,6 +37,45 @@ def answer_with(monkeypatch, answers):
     return calls
 
 
+def use_retry_settings(monkeypatch, **settings):
+    """Replace the [http] section of config.toml for one test."""
+    values = {"retry_status_codes": [429, 500, 502, 503, 504], "attempts": 3, "wait_seconds": 2.0}
+    monkeypatch.setattr(http, "retry_settings", lambda: {**values, **settings})
+
+
+def test_retry_settings_come_from_config_toml():
+    settings = http.retry_settings()
+
+    assert 429 in settings["retry_status_codes"]
+    assert 404 not in settings["retry_status_codes"]
+    assert settings["attempts"] >= 1
+    assert settings["wait_seconds"] >= 0
+
+
+def test_get_follows_the_status_codes_of_the_configuration(monkeypatch):
+    # With this configuration 404 is tried again, and 503 is not.
+    use_retry_settings(monkeypatch, retry_status_codes=[404], attempts=2)
+
+    calls = answer_with(monkeypatch, [FakeResponse(404), FakeResponse(200, text="ok")])
+    assert http.get("https://example.com/page").text == "ok"
+    assert len(calls) == 2
+
+    calls = answer_with(monkeypatch, [FakeResponse(503)])
+    with pytest.raises(http.SourceError):
+        http.get("https://example.com/page")
+    assert len(calls) == 1
+
+
+def test_get_follows_the_number_of_attempts_of_the_configuration(monkeypatch):
+    use_retry_settings(monkeypatch, attempts=5)
+    calls = answer_with(monkeypatch, [FakeResponse(503)] * 5)
+
+    with pytest.raises(http.SourceError):
+        http.get("https://example.com/page")
+
+    assert len(calls) == 5
+
+
 def test_get_returns_the_answer_and_always_sets_a_timeout(monkeypatch):
     calls = answer_with(monkeypatch, [FakeResponse(200, text="ok")])
 

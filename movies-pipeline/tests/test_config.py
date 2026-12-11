@@ -11,6 +11,7 @@ def test_load_config_reads_the_project_settings(monkeypatch):
     assert config.data_dir == PROJECT_ROOT / "data"
     assert config.start_year <= config.end_year
     assert 0 < config.similarity_threshold <= 100
+    assert set(config.http) == {"retry_status_codes", "attempts", "wait_seconds"}
 
 
 def test_data_dir_environment_variable_wins(monkeypatch, tmp_path):

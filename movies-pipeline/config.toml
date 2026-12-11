@@ -14,6 +14,14 @@ end_year = 2026
 # 100 = the normalized titles must be identical.
 similarity_threshold = 100
 
+# How every request to a live source is retried (used by sources/http.py).
+[http]
+# Answers that are worth trying again: too many requests (429), or a server-side problem (5xx).
+retry_status_codes = [429, 500, 502, 503, 504]
+# Number of tries before giving up, and pause before the next try (multiplied by the try number).
+attempts = 3
+wait_seconds = 2.0
+
 # Settings used when the data is collected from the live sources.
 [sources.tmdb]
 base_url = "https://api.themoviedb.org/3"
