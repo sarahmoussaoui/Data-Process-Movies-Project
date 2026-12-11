@@ -139,7 +139,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 532671,The Prodigy,The Prodigy,3.8286,6.172,1137,2019-02-06,en,"[27, 53]",False
 523172,Late Night,Late Night,3.4363,6.389,919,2019-01-25,en,"[35, 18]",False
 457799,"Extremely Wicked, Shockingly Evil and Vile","Extremely Wicked, Shockingly Evil and Vile",5.4547,6.998,3682,2019-05-02,en,"[18, 80]",False
-505948,I Am Mother,I Am Mother,3.6865,6.716,3019,2019-06-07,en,"[878, 53]",False
+505948,I Am Mother,I Am Mother,3.6865,6.717,3020,2019-06-07,en,"[878, 53]",False
 575824,Men of Hard Skin,Hombres de piel dura,7.8453,6.0,44,2019-06-20,es,[18],False
 541572,The Elephant Queen,The Elephant Queen,7.8326,7.277,94,2019-10-18,en,"[99, 10751]",False
 504949,The King,The King,6.8542,7.161,3767,2019-10-11,en,"[18, 36, 10752]",False
@@ -202,7 +202,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 449459,The Vanishing,The Vanishing,3.3007,5.78,820,2019-01-04,en,"[53, 9648]",False
 529983,The Poison Rose,The Poison Rose,3.2828,4.723,386,2019-05-23,en,"[53, 80]",False
 520900,The Personal History of David Copperfield,The Personal History of David Copperfield,5.2931,6.4,562,2019-11-07,en,[35],False
-530382,In the Shadow of the Moon,In the Shadow of the Moon,3.8079,6.188,1707,2019-09-27,en,"[878, 53]",False
+530382,In the Shadow of the Moon,In the Shadow of the Moon,3.8079,6.188,1708,2019-09-27,en,"[878, 53]",False
 445629,Fighting with My Family,Fighting with My Family,6.3317,6.834,1977,2019-02-14,en,[35],False
 524659,Crown Vic,Crown Vic,3.2118,6.216,242,2019-11-01,en,"[80, 18, 28]",False
 504562,Motherless Brooklyn,Motherless Brooklyn,5.5316,6.686,1697,2019-10-31,en,"[18, 53]",False
@@ -239,7 +239,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 512263,Honey Boy,Honey Boy,3.0405,7.016,767,2019-11-07,en,[18],False
 500852,Miss Bala,Miss Bala,2.5011,6.342,610,2019-01-25,en,[28],False
 501395,True History of the Kelly Gang,True History of the Kelly Gang,3.1718,5.88,373,2019-11-23,en,"[80, 18, 37, 53]",False
-346709,Line of Duty,Line of Duty,3.2482,5.901,384,2019-12-25,en,"[53, 80, 28]",False
+346709,Line of Duty,Line of Duty,3.2482,5.901,385,2019-12-25,en,"[53, 80, 28]",False
 513576,Always Be My Maybe,Always Be My Maybe,3.5824,6.632,1469,2019-05-31,en,"[10749, 35]",False
 440762,Jay and Silent Bob Reboot,Jay and Silent Bob Reboot,3.0592,5.658,647,2019-10-15,en,"[35, 28, 12]",False
 469274,City Hunter,Nicky Larson et le parfum de Cupidon,3.6604,6.478,869,2019-02-06,fr,"[28, 35, 12]",False
@@ -364,7 +364,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 634524,Badland,Badland,4.5735,6.362,134,2019-11-01,en,[37],False
 532067,KONOSUBA – God's blessing on this wonderful world! Legend of Crimson,映画 この素晴らしい世界に祝福を！紅伝説,4.575,8.026,651,2019-08-30,ja,"[16, 35, 14]",False
 431075,Polaroid,Polaroid,3.2518,6.022,1183,2019-01-10,en,"[27, 9648, 53]",False
-573699,White Snake,白蛇：缘起,3.7316,7.7,588,2019-01-11,zh,"[10749, 16, 14]",False
+573699,White Snake,白蛇：缘起,3.7316,7.697,589,2019-01-11,zh,"[10749, 16, 14]",False
 526050,Little,Little,2.8887,6.82,766,2019-04-04,en,"[35, 14, 10749]",False
 519473,Nancy Drew and the Hidden Staircase,Nancy Drew and the Hidden Staircase,2.668,6.353,269,2019-03-15,en,"[80, 10751, 9648]",False
 574883,An Affair to Die For,An Affair to Die For,2.3382,5.725,149,2019-02-01,en,"[53, 27]",False
@@ -499,7 +499,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 541577,This Changes Everything,This Changes Everything,2.3426,6.273,44,2019-07-22,en,[99],False
 513111,To the Stars,To the Stars,3.7461,5.846,78,2019-01-25,en,[18],False
 570292,Dreamfactory,Traumfabrik,3.7376,7.3,95,2019-07-04,de,"[18, 35, 10749]",False
-585077,Children of the Sea,海獣の子供,3.6639,7.104,365,2019-06-07,ja,"[16, 14, 12, 9648]",False
+585077,Children of the Sea,海獣の子供,3.6639,7.098,366,2019-06-07,ja,"[16, 14, 12, 9648]",False
 607851,The Sign,Znak,3.7333,6.0,1,2019-05-15,bs,[18],False
 570503,Tune in for Love,유열의 음악앨범,2.6341,7.706,337,2019-08-28,ko,"[10749, 18]",False
 419706,Mary,Mary,2.5338,5.0,233,2019-09-19,en,"[27, 9648]",False
@@ -700,7 +700,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 699716,Alfa Canino,Alfa Canino,3.2202,0.0,0,2019-12-01,en,[],False
 505953,Storm Boy,Storm Boy,3.2195,7.104,159,2019-01-17,en,"[18, 12, 10751]",False
 628707,Trick,Trick,3.2086,5.84,175,2019-10-18,en,"[27, 53]",False
-478860,Proxima,Proxima,2.1754,6.201,471,2019-11-27,fr,[18],False
+478860,Proxima,Proxima,2.1754,6.202,472,2019-11-27,fr,[18],False
 605829,The Swan Princess: Kingdom of Music,The Swan Princess: Kingdom of Music,3.2083,5.7,23,2019-08-05,en,"[10751, 16, 14, 10402]",False
 650264,Valan: Valley of Angels,Valan - Az angyalok völgye,3.2079,7.2,79,2019-11-21,hu,"[80, 18]",False
 592687,Marvel Rising: Battle of the Bands,Marvel Rising: Battle of the Bands,2.3235,6.1,59,2019-08-28,en,"[10751, 16, 28, 35, 878]",False
@@ -9946,12 +9946,12 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 516486,Greyhound,Greyhound,9.862,7.408,3596,2020-07-09,en,"[10752, 28, 18]",False
 400160,The SpongeBob Movie: Sponge on the Run,The SpongeBob Movie: Sponge on the Run,7.0588,7.378,3067,2020-08-14,en,"[12, 16, 35, 10751, 14]",False
 458576,Monster Hunter,Monster Hunter,6.4031,6.493,3729,2020-12-03,en,"[28, 14]",False
-539537,Fantasy Island,Fantasy Island,6.9474,5.736,2731,2020-02-12,en,"[12, 14, 27, 9648]",False
+539537,Fantasy Island,Fantasy Island,6.9474,5.736,2732,2020-02-12,en,"[12, 14, 27, 9648]",False
 553604,Honest Thief,Honest Thief,6.3137,6.446,1989,2020-09-03,en,"[53, 28, 80]",False
 545609,Extraction,Extraction,9.7207,7.272,6946,2020-04-23,en,"[28, 53]",False
 481848,The Call of the Wild,The Call of the Wild,6.9252,7.502,4064,2020-02-19,en,"[12, 10751, 18]",False
-443791,Underwater,Underwater,7.3571,6.321,3748,2020-01-08,en,"[27, 878]",False
-547016,The Old Guard,The Old Guard,6.7139,7.07,5089,2020-07-09,en,"[28, 14]",False
+443791,Underwater,Underwater,7.3571,6.321,3749,2020-01-08,en,"[27, 878]",False
+547016,The Old Guard,The Old Guard,6.7139,7.07,5090,2020-07-09,en,"[28, 14]",False
 587792,Palm Springs,Palm Springs,9.541,7.338,4067,2020-07-10,en,"[35, 10749, 878]",False
 580175,Another Round,Druk,8.2742,7.627,4071,2020-09-24,da,[18],False
 514593,You Should Have Left,You Should Have Left,4.2341,6.079,1043,2020-06-18,en,"[27, 53]",False
@@ -9964,7 +9964,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 581392,Peninsula,반도,8.4258,6.659,2740,2020-07-15,ko,"[27, 28, 53, 12]",False
 615677,We Can Be Heroes,We Can Be Heroes,5.554,5.916,849,2020-12-25,en,"[10751, 28, 14]",False
 385103,Scoob!,Scoob!,6.2851,6.96,1877,2020-07-08,en,"[16, 35, 10751, 9648]",False
-664413,365 Days,365 dni,4.2035,6.977,9652,2020-02-07,pl,"[10749, 18, 80]",False
+664413,365 Days,365 dni,4.2035,6.976,9653,2020-02-07,pl,"[10749, 18, 80]",False
 590995,The Craft: Legacy,The Craft: Legacy,3.7864,6.092,933,2020-10-28,en,"[27, 18, 14]",False
 522241,The Courier,The Courier,5.5482,7.034,1478,2020-01-24,en,"[53, 36, 18]",False
 590223,Love and Monsters,Love and Monsters,5.7591,7.257,4720,2020-10-16,en,"[12, 35, 14]",False
@@ -9991,14 +9991,14 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 596161,Let Him Go,Let Him Go,4.8244,6.823,878,2020-11-05,en,"[53, 80, 37]",False
 664850,Here We Are: Notes for Living on Planet Earth,Here We Are: Notes for Living on Planet Earth,3.3782,7.581,74,2020-04-16,en,"[16, 10751]",False
 546121,Run,Run,7.6133,7.191,3056,2020-11-20,en,"[53, 27, 18]",False
-623491,The Babysitter: Killer Queen,The Babysitter: Killer Queen,5.6905,6.282,1966,2020-09-10,en,"[35, 27]",False
+623491,The Babysitter: Killer Queen,The Babysitter: Killer Queen,5.6905,6.28,1967,2020-09-10,en,"[35, 27]",False
 548473,Color Out of Space,Color Out of Space,4.9889,6.093,1860,2020-01-24,en,"[27, 878, 9648, 53]",False
 702936,Sniper: Assassin's End,Sniper: Assassin's End,3.6486,6.252,260,2020-06-15,en,[28],False
 556984,The Trial of the Chicago 7,The Trial of the Chicago 7,6.2758,7.649,3542,2020-09-25,en,"[18, 36]",False
 741074,Once Upon a Snowman,Once Upon a Snowman,3.6621,6.922,585,2020-10-23,en,"[12, 16, 35, 10751, 14]",False
 688302,Housekeeper,예쁜 식모,8.416,6.5,3,2020-03-26,ko,[10749],False
 723562,Actresses: Sex Audition,여배우들: 섹스 오디션,8.2384,5.75,4,2020-07-03,ko,[18],False
-625568,Unhinged,Unhinged,6.8523,6.418,2644,2020-07-16,en,"[28, 53, 27]",False
+625568,Unhinged,Unhinged,6.8523,6.418,2645,2020-07-16,en,"[28, 53, 27]",False
 594328,Phineas and Ferb the Movie: Candace Against the Universe,Phineas and Ferb the Movie: Candace Against the Universe,4.7208,7.222,428,2020-06-14,en,"[10751, 16, 878, 35]",False
 587496,The Rental,The Rental,3.2123,5.543,1043,2020-07-23,en,"[27, 53]",False
 1229343,Bikini Bar: Delicious Service,비키니바: 맛있는서비스,8.1617,10.0,1,2020-11-26,ko,"[10749, 18]",False
@@ -11345,7 +11345,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 775699,Together in Pride: You Are Not Alone,Together in Pride: You Are Not Alone,2.4058,10.0,1,2020-04-26,en,[99],False
 771021,MoPOP Founders Award 2020 Honoring Alice in Chains,MoPOP Founders Award 2020 Honoring Alice in Chains,2.4058,9.0,2,2020-12-01,en,"[99, 10402]",False
 632571,In Orbit,In Orbit,2.4058,5.2,2,2020-09-11,en,"[16, 18, 878]",False
-805627,Beyond the Infinite Two Minutes,ドロステのはてで僕ら,2.1472,7.271,343,2020-06-05,ja,"[35, 878]",False
+805627,Beyond the Infinite Two Minutes,ドロステのはてで僕ら,2.1472,7.3,343,2020-06-05,ja,"[35, 878]",False
 680941,To: Gerard,To: Gerard,2.4038,8.0,22,2020-04-18,en,"[16, 18, 10751]",False
 1467970,Facial recognition,Reconeixement facial,2.4032,0.0,0,2020-03-18,ca,[],False
 662841,Sacrifice,Sacrifice,2.4031,8.2,10,2020-01-02,en,"[53, 10770]",False
@@ -11854,7 +11854,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 764167,Breeze,Esinti,2.2114,8.0,1,2020-04-05,tr,[18],False
 695048,Wata,Wata,2.2106,0.0,0,2020-05-07,en,[99],False
 727995,Almas Gemelas,Almas Gemelas,2.2103,6.0,1,2020-06-07,es,[18],False
-605193,Honest Candidate,정직한 후보,2.2096,6.3,35,2020-02-12,ko,[35],False
+605193,Honest Candidate,정직한 후보,1.8129,6.3,35,2020-02-12,ko,[35],False
 683722,Aalto,Aalto,2.2091,6.1,24,2020-09-04,fi,[99],False
 1243897,Carolina Virus,Carolina Virus,2.2088,9.0,1,2020-03-19,en,[9648],False
 950596,"Revue Starlight 3rd StarLive ""Starry Diamond"" - Documentary","3rdスタァライブ メイキング映像「Documentary of ""Starry Diamond""」",2.2081,0.0,0,2020-03-18,ja,"[99, 10402]",False
@@ -19823,31 +19823,31 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 770433,"Anton Ferdinand: Football, Racism and Me","Anton Ferdinand: Football, Racism and Me",1.263,6.5,1,2020-11-30,en,[99],False
 690536,One of the Good Ones,One of the Good Ones,1.2628,3.3,3,2020-04-07,en,[10749],False
 891999,Subspace,Subspace,1.2627,0.0,0,2020-11-01,xx,[],False
-460458,Resident Evil: Welcome to Raccoon City,Resident Evil: Welcome to Raccoon City,12.6047,5.944,2976,2021-11-24,en,"[28, 27, 878]",False
-634649,Spider-Man: No Way Home,Spider-Man: No Way Home,43.3616,7.943,23748,2021-12-15,en,"[28, 12, 878]",False
+460458,Resident Evil: Welcome to Raccoon City,Resident Evil: Welcome to Raccoon City,12.6047,5.943,2977,2021-11-24,en,"[28, 27, 878]",False
+634649,Spider-Man: No Way Home,Spider-Man: No Way Home,43.3616,7.943,23750,2021-12-15,en,"[28, 12, 878]",False
 895954,母女汽车中心,모녀카센터,3.4644,4.0,1,2021-01-01,ko,[10749],False
-438631,Dune,Dune,71.127,7.788,16199,2021-09-15,en,"[878, 12]",False
-637649,Wrath of Man,Wrath of Man,16.4793,7.562,6481,2021-04-22,en,"[53, 80, 18]",False
-436969,The Suicide Squad,The Suicide Squad,18.627,7.429,10177,2021-07-28,en,"[28, 35, 12]",False
-370172,No Time to Die,No Time to Die,20.7771,7.333,7658,2021-09-29,en,"[28, 53, 12]",False
-497698,Black Widow,Black Widow,23.2436,7.135,11932,2021-07-07,en,"[28, 12, 878]",False
-566525,Shang-Chi and the Legend of the Ten Rings,Shang-Chi and the Legend of the Ten Rings,29.7491,7.471,11088,2021-09-01,en,"[28, 12, 14]",False
-791373,Zack Snyder's Justice League,Zack Snyder's Justice League,17.9652,8.064,11382,2021-03-18,en,"[28, 12, 14]",False
-550988,Free Guy,Free Guy,17.0,7.418,10472,2021-08-11,en,"[35, 12, 878]",False
-524434,Eternals,Eternals,18.82,6.731,9661,2021-11-03,en,"[878, 28, 12]",False
+438631,Dune,Dune,71.127,7.788,16203,2021-09-15,en,"[878, 12]",False
+637649,Wrath of Man,Wrath of Man,16.4793,7.562,6482,2021-04-22,en,"[53, 80, 18]",False
+436969,The Suicide Squad,The Suicide Squad,18.627,7.429,10178,2021-07-28,en,"[28, 35, 12]",False
+370172,No Time to Die,No Time to Die,20.7771,7.333,7660,2021-09-29,en,"[28, 53, 12]",False
+497698,Black Widow,Black Widow,23.2436,7.134,11935,2021-07-07,en,"[28, 12, 878]",False
+566525,Shang-Chi and the Legend of the Ten Rings,Shang-Chi and the Legend of the Ten Rings,29.7491,7.5,11089,2021-09-01,en,"[28, 12, 14]",False
+791373,Zack Snyder's Justice League,Zack Snyder's Justice League,17.9652,8.064,11383,2021-03-18,en,"[28, 12, 14]",False
+550988,Free Guy,Free Guy,17.0,7.418,10474,2021-08-11,en,"[35, 12, 878]",False
+524434,Eternals,Eternals,18.82,6.7,9662,2021-11-03,en,"[878, 28, 12]",False
 438695,Sing 2,Sing 2,13.5231,7.822,5002,2021-12-01,en,"[16, 35, 10751, 10402]",False
 921711,Tamil Rockers,தமிழ் ராக்கர்ஸ்,5.4122,4.2,5,2021-12-31,ta,"[35, 53]",False
 423108,The Conjuring: The Devil Made Me Do It,The Conjuring: The Devil Made Me Do It,11.9772,7.316,6846,2021-05-25,en,"[27, 9648, 53]",False
-568124,Encanto,Encanto,17.2226,7.559,10556,2021-11-24,en,"[16, 35, 10751, 14]",False
-615457,Nobody,Nobody,16.8029,7.844,9021,2021-03-18,en,"[28, 53]",False
+568124,Encanto,Encanto,17.2226,7.558,10557,2021-11-24,en,"[16, 35, 10751, 14]",False
+615457,Nobody,Nobody,16.8029,7.844,9023,2021-03-18,en,"[28, 53]",False
 425909,Ghostbusters: Afterlife,Ghostbusters: Afterlife,10.781,7.283,5491,2021-11-18,en,"[14, 35, 12]",False
 476669,The King's Man,The King's Man,10.936,6.698,5381,2021-12-22,en,"[28, 12, 53]",False
 591634,False Positive,False Positive,2.4916,5.531,210,2021-06-18,en,"[27, 9648, 53]",False
-337404,Cruella,Cruella,13.0228,7.954,10508,2021-05-26,en,"[35, 80]",False
-527774,Raya and the Last Dragon,Raya and the Last Dragon,14.6576,7.781,7565,2021-03-03,en,"[16, 28, 12, 14, 10751]",False
+337404,Cruella,Cruella,13.0228,7.954,10510,2021-05-26,en,"[35, 80]",False
+527774,Raya and the Last Dragon,Raya and the Last Dragon,14.6576,7.781,7566,2021-03-03,en,"[16, 28, 12, 14, 10751]",False
 520763,A Quiet Place Part II,A Quiet Place Part II,13.0705,7.421,7860,2021-05-21,en,"[878, 53, 27]",False
-399566,Godzilla vs. Kong,Godzilla vs. Kong,17.8029,7.5,11011,2021-03-24,en,"[28, 878, 12]",False
-580489,Venom: Let There Be Carnage,Venom: Let There Be Carnage,15.2797,6.712,11650,2021-09-30,en,"[878, 28, 12]",False
+399566,Godzilla vs. Kong,Godzilla vs. Kong,17.8029,7.5,11012,2021-03-24,en,"[28, 878, 12]",False
+580489,Venom: Let There Be Carnage,Venom: Let There Be Carnage,15.2797,6.712,11651,2021-09-30,en,"[878, 28, 12]",False
 646380,Don't Look Up,Don't Look Up,14.2667,7.047,10003,2021-12-08,en,"[35, 878, 18]",False
 588228,The Tomorrow War,The Tomorrow War,10.9294,7.515,4598,2021-09-03,en,"[28, 878, 12]",False
 501929,The Mitchells vs. the Machines,The Mitchells vs. the Machines,12.1256,7.818,3623,2021-04-22,en,"[16, 12, 35]",False
@@ -19856,13 +19856,13 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 645710,The Voyeurs,The Voyeurs,9.3294,6.524,1355,2021-08-25,en,[53],False
 943315,Taste of shellfish,조개의 맛,17.1553,4.0,1,2021-11-21,ko,[],False
 459151,The Boss Baby: Family Business,The Boss Baby: Family Business,10.598,7.312,2758,2021-07-01,en,"[16, 35, 12, 10751]",False
-624860,The Matrix Resurrections,The Matrix Resurrections,14.6504,6.297,6944,2021-12-16,en,"[878, 28, 12]",False
+624860,The Matrix Resurrections,The Matrix Resurrections,14.6504,6.297,6945,2021-12-16,en,"[878, 28, 12]",False
 776503,CODA,CODA,11.9385,7.872,2843,2021-08-13,en,"[18, 10402, 10749]",False
 587807,Tom & Jerry,Tom & Jerry,8.8298,6.707,2660,2021-02-10,en,"[35, 10751, 16]",False
 451048,Jungle Cruise,Jungle Cruise,8.2433,7.253,6444,2021-07-28,en,"[14, 35, 12]",False
-675445,PAW Patrol: The Movie,PAW Patrol: The Movie,14.1585,7.3,1310,2021-08-09,en,"[28, 12, 16, 35, 10751]",False
+675445,PAW Patrol: The Movie,PAW Patrol: The Movie,14.1585,7.303,1311,2021-08-09,en,"[28, 12, 16, 35, 10751]",False
 460465,Mortal Kombat,Mortal Kombat,9.7676,7.009,7198,2021-04-07,en,"[28, 14, 12]",False
-508943,Luca,Luca,13.5293,7.8,9294,2021-06-17,en,"[16, 10751, 14, 18, 35]",False
+508943,Luca,Luca,13.5293,7.763,9295,2021-06-17,en,"[16, 10751, 14, 18, 35]",False
 576845,Last Night in Soho,Last Night in Soho,8.1838,7.252,4160,2021-10-09,en,"[27, 9648, 53]",False
 559907,The Green Knight,The Green Knight,8.9511,6.581,2396,2021-07-29,en,"[12, 18, 14]",False
 522931,Hitman's Wife's Bodyguard,Hitman's Wife's Bodyguard,8.0146,6.618,2787,2021-06-14,en,"[28, 35, 80, 53]",False
@@ -19957,7 +19957,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 597316,My Little Pony: A New Generation,My Little Pony: A New Generation,5.8732,7.7,364,2021-09-22,en,"[16, 10751, 14, 35, 12]",False
 544401,Cherry,Cherry,5.7267,7.29,1462,2021-02-26,en,"[18, 80]",False
 826945,Sisters Virus,자매 바이러스,2.815,5.5,4,2021-02-24,ko,[18],False
-615643,Minari,Minari,5.7709,7.348,2097,2020-12-11,en,[18],False
+615643,Minari,Minari,5.7709,7.348,2098,2020-12-11,en,[18],False
 853376,Villa Maids,별장하녀들,3.0272,2.5,2,2021-05-21,ko,[18],False
 593910,Cinderella,Cinderella,5.3432,6.276,1508,2021-09-03,en,"[14, 10749, 35]",False
 654754,Billie Eilish: The World's a Little Blurry,Billie Eilish: The World's a Little Blurry,4.5491,8.2,359,2021-02-26,en,"[99, 10402]",False
@@ -20030,7 +20030,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 769749,Finding You,Finding You,3.0917,6.888,236,2021-05-13,en,"[10749, 18]",False
 643586,Willy's Wonderland,Willy's Wonderland,4.4398,5.977,1232,2021-02-12,en,"[27, 53, 28]",False
 893694,Eva,Eva,3.8394,5.3,26,2021-12-24,tl,"[18, 10749]",False
-566076,The United States vs. Billie Holiday,The United States vs. Billie Holiday,3.0445,6.5,324,2021-03-31,en,"[10402, 18, 36]",False
+566076,The United States vs. Billie Holiday,The United States vs. Billie Holiday,3.0445,6.525,325,2021-03-31,en,"[10402, 18, 36]",False
 630240,Titane,Titane,4.8407,6.327,1817,2021-07-14,fr,"[18, 53, 27]",False
 672647,The Map of Tiny Perfect Things,The Map of Tiny Perfect Things,4.3773,7.122,949,2021-02-12,en,"[14, 10749]",False
 672741,Till Death,Till Death,3.8288,6.666,1032,2021-07-02,en,"[27, 53]",False
@@ -20117,9 +20117,9 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 800497,Werewolves Within,Werewolves Within,3.4199,6.003,695,2021-06-25,en,"[27, 35]",False
 918487,New Female Secretary,신입 여비서,5.2777,5.75,4,2021-12-16,ko,"[18, 10749]",False
 730028,The Most Beautiful Boy in the World,Världens vackraste pojke,3.1905,7.274,62,2021-07-30,sv,[99],False
-793998,Happening,L'Événement,2.7856,7.213,541,2021-11-04,fr,[18],False
+793998,Happening,L'Événement,2.7856,7.214,542,2021-11-04,fr,[18],False
 860623,Last Man Down,Last Man Down,2.6508,6.1,775,2021-03-30,en,"[28, 53, 9648]",False
-637534,The Stronghold,BAC Nord,3.01,7.34,1472,2021-08-18,fr,"[53, 28, 80]",False
+637534,The Stronghold,BAC Nord,3.01,7.34,1473,2021-08-18,fr,"[53, 28, 80]",False
 767304,Redemption Day,Redemption Day,2.5838,5.9,278,2021-01-08,en,"[28, 53, 10752]",False
 740903,The Unhealer,The Unhealer,2.6727,5.8,110,2021-12-02,en,"[14, 53, 27]",False
 649394,Worth,Worth,2.8454,6.707,410,2021-07-21,en,"[36, 18]",False
@@ -29832,7 +29832,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 899082,Harry Potter 20th Anniversary: Return to Hogwarts,Harry Potter 20th Anniversary: Return to Hogwarts,6.8257,7.3,3618,2022-01-01,en,[99],False
 366672,Paws of Fury: The Legend of Hank,Paws of Fury: The Legend of Hank,4.9242,6.593,350,2022-07-14,en,"[16, 12, 35, 10751, 28]",False
 809140,Father Stu,Father Stu,4.5672,7.1,780,2022-04-13,en,[18],False
-877269,Strange World,Strange World,6.5493,6.2,1503,2022-11-23,en,"[16, 10751, 12, 14, 878]",False
+877269,Strange World,Strange World,6.5493,6.202,1504,2022-11-23,en,"[16, 10751, 12, 14, 878]",False
 762975,Purple Hearts,Purple Hearts,7.486,8.028,2996,2022-07-29,en,"[10749, 18]",False
 497828,Triangle of Sadness,Triangle of Sadness,7.9538,6.999,3182,2022-09-18,en,"[35, 18]",False
 779782,The School for Good and Evil,The School for Good and Evil,7.3696,7.01,1456,2022-10-19,en,"[14, 35, 12]",False
@@ -29840,10 +29840,10 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 952079,Invited Delivery Man 2,초대받은 배달부 2,3.0334,7.0,1,2022-03-11,ko,[10749],False
 556694,Three Thousand Years of Longing,Three Thousand Years of Longing,5.4403,6.866,1799,2022-08-24,en,"[18, 14, 10749]",False
 1022256,Selena Gomez: My Mind & Me,Selena Gomez: My Mind & Me,6.6437,8.417,631,2022-11-04,en,"[99, 10402]",False
-338958,Disenchanted,Disenchanted,6.5265,6.631,1230,2022-11-18,en,"[35, 10751, 14]",False
+338958,Disenchanted,Disenchanted,6.5265,6.628,1231,2022-11-18,en,"[35, 10751, 14]",False
 774752,The Guardians of the Galaxy Holiday Special,The Guardians of the Galaxy Holiday Special,10.9645,7.068,2574,2022-11-18,en,"[35, 878, 12]",False
-829280,Enola Holmes 2,Enola Holmes 2,6.6651,7.372,3274,2022-11-03,en,"[12, 9648, 80]",False
-406759,Moonfall,Moonfall,7.3913,6.269,3916,2022-02-02,en,"[878, 28]",False
+829280,Enola Holmes 2,Enola Holmes 2,6.6651,7.371,3276,2022-11-03,en,"[12, 9648, 80]",False
+406759,Moonfall,Moonfall,7.3913,6.269,3917,2022-02-02,en,"[878, 28]",False
 900667,One Piece Film Red,ONE PIECE FILM RED,6.9294,7.203,1172,2022-08-06,ja,"[16, 12, 28, 14, 10402]",False
 837881,She Said,She Said,5.2177,7.146,792,2022-11-17,en,"[18, 36]",False
 760161,Orphan: First Kill,Orphan: First Kill,5.1467,6.577,2405,2022-07-27,en,"[27, 53]",False
@@ -29853,7 +29853,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 667739,The Man from Toronto,The Man from Toronto,5.3947,6.394,606,2022-12-23,en,"[28, 12, 35]",False
 615173,The Witch: Part 2. The Other One,마녀 2,7.0764,7.457,498,2022-06-15,ko,"[28, 9648, 53, 878]",False
 851644,20th Century Girl,20세기 소녀,6.7995,8.17,879,2022-10-06,ko,"[10749, 18]",False
-648579,The Unbearable Weight of Massive Talent,The Unbearable Weight of Massive Talent,6.4506,6.767,2732,2022-04-20,en,"[28, 35, 80]",False
+648579,The Unbearable Weight of Massive Talent,The Unbearable Weight of Massive Talent,6.4506,6.767,2733,2022-04-20,en,"[28, 35, 80]",False
 818397,Memory,Memory,6.2566,6.703,1752,2022-04-28,en,"[28, 53, 80]",False
 751741,Night at the Museum: Kahmunrah Rises Again,Night at the Museum: Kahmunrah Rises Again,4.4471,6.286,297,2022-12-08,en,"[12, 16, 35, 10751, 14]",False
 766475,See How They Run,See How They Run,5.1116,6.343,1410,2022-09-09,en,"[9648, 35, 80]",False
@@ -29926,7 +29926,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 809107,Z-O-M-B-I-E-S 3,Z-O-M-B-I-E-S 3,4.5856,7.289,458,2022-07-09,en,"[14, 35, 10751, 10770]",False
 676701,Tad the Lost Explorer and the Emerald Tablet,Tadeo Jones 3: La Tabla Esmeralda,3.2149,7.5,358,2022-08-24,es,"[16, 12, 10751, 35, 14]",False
 632856,Spirited,Spirited,10.4348,6.816,852,2022-11-10,en,[35],False
-777245,Women Talking,Women Talking,6.8667,6.817,796,2022-12-23,en,[18],False
+777245,Women Talking,Women Talking,6.8667,6.818,797,2022-12-23,en,[18],False
 610150,Dragon Ball Super: Super Hero,ドラゴンボール超 スーパーヒーロー,5.3647,7.887,3112,2022-06-11,ja,"[16, 878, 28]",False
 833425,No Exit,No Exit,4.3561,6.812,1376,2022-02-24,en,"[53, 9648]",False
 294793,All the Old Knives,All the Old Knives,3.8045,5.993,686,2022-04-08,en,"[53, 9648]",False
@@ -29941,7 +29941,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 668461,Slumberland,Slumberland,3.9198,7.245,1009,2022-11-18,en,"[12, 35, 10751, 14]",False
 819876,Crimes of the Future,Crimes of the Future,5.584,6.008,1386,2022-05-25,en,"[878, 27, 53]",False
 823766,The Wonder,The Wonder,3.8271,6.569,1049,2022-11-02,en,"[18, 9648]",False
-601796,Alienoid,외계+인 1부,7.2733,6.945,613,2022-07-20,ko,"[878, 28, 14, 12]",False
+601796,Alienoid,외계+인 1부,7.2733,6.938,614,2022-07-20,ko,"[878, 28, 14, 12]",False
 606870,The Survivor,The Survivor,4.0127,6.767,219,2022-04-07,en,"[36, 28, 18]",False
 924482,The Ledge,The Ledge,3.5559,6.6,431,2022-02-18,en,"[53, 12]",False
 676710,The Amazing Maurice,The Amazing Maurice,3.273,6.641,216,2022-12-16,en,"[16, 12, 35, 10751, 14]",False
@@ -29960,7 +29960,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 928270,Heatwave,Heatwave,3.6822,6.199,176,2022-01-17,en,"[53, 18]",False
 799379,Project Wolf Hunting,늑대사냥,4.6252,6.47,483,2022-09-21,ko,"[28, 53, 27, 80]",False
 791348,DC Showcase - Constantine: The House of Mystery,DC Showcase - Constantine: The House of Mystery,2.5527,6.826,201,2022-05-02,en,"[16, 28, 12, 27]",False
-814338,Lady Chatterley's Lover,Lady Chatterley's Lover,6.1574,6.7,562,2022-11-22,en,"[18, 10749]",False
+814338,Lady Chatterley's Lover,Lady Chatterley's Lover,6.1574,6.693,563,2022-11-22,en,"[18, 10749]",False
 814340,Cha Cha Real Smooth,Cha Cha Real Smooth,4.1938,7.095,474,2022-06-17,en,"[35, 18, 10749]",False
 1031827,The Wonderful Autumn of Mickey Mouse,The Wonderful Autumn of Mickey Mouse,3.6112,6.78,25,2022-11-18,en,"[16, 10751, 12]",False
 800937,Senior Year,Senior Year,3.161,5.892,980,2022-05-11,en,[35],False
@@ -29998,7 +29998,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 614939,Bros,Bros,4.4673,6.629,612,2022-09-30,en,"[35, 10749]",False
 921655,Rescued by Ruby,Rescued by Ruby,3.3361,7.485,393,2022-03-17,en,"[10751, 18]",False
 821881,The Swimmers,The Swimmers,2.4309,7.4,682,2022-09-08,en,"[18, 36]",False
-818750,The In Between,The In Between,2.53,7.336,866,2022-02-11,en,"[10749, 878, 18]",False
+818750,The In Between,The In Between,2.53,7.3,866,2022-02-11,en,"[10749, 878, 18]",False
 518896,Warriors of Future,明日戰記,3.3403,7.0,548,2022-08-05,zh,"[18, 28, 878]",False
 799883,Hollywood Stargirl,Hollywood Stargirl,2.6123,6.6,65,2022-06-03,en,"[35, 10749, 10402]",False
 869025,Raymond & Ray,Raymond & Ray,2.8065,6.227,238,2022-10-14,en,"[18, 35]",False
@@ -30233,7 +30233,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 960875,The Chalk Line,Jaula,4.2535,6.422,403,2022-09-09,es,"[27, 9648]",False
 522925,Dalíland,Dalíland,2.3201,5.906,90,2022-09-29,en,"[36, 18]",False
 965731,High & Low The Worst X,HiGH&LOW THE WORST X,2.4387,7.6,36,2022-09-09,ja,[28],False
-668047,Press Play,Press Play,2.6337,6.403,93,2022-06-16,en,"[10402, 10749, 878]",False
+668047,Press Play,Press Play,2.6337,6.4,93,2022-06-16,en,"[10402, 10749, 878]",False
 955569,Arthur: Malediction,"Arthur, malédiction",4.2079,3.4,138,2022-06-29,fr,"[27, 53]",False
 588108,Hansan: Rising Dragon,한산: 용의 출현,3.0842,6.5,100,2022-07-27,ko,"[10752, 28, 18, 36]",False
 788734,Sick of Myself,Syk pike,2.8425,7.143,466,2022-09-09,no,"[35, 27]",False
@@ -30277,7 +30277,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 768447,Motherly,Motherly,3.9913,6.085,65,2022-08-04,en,"[53, 27]",False
 964943,Marvel Studios Assembled: The Making of Moon Knight,Marvel Studios Assembled: The Making of Moon Knight,2.4738,6.848,56,2022-05-24,en,[99],False
 807862,Peter von Kant,Peter von Kant,3.9823,5.774,113,2022-07-06,fr,"[18, 10749]",False
-843932,Nanny,Nanny,2.2191,5.345,249,2022-11-23,en,"[27, 18]",False
+843932,Nanny,Nanny,2.2191,5.353,249,2022-11-23,en,"[27, 18]",False
 979163,Beyond Infinity: Buzz and the Journey to Lightyear,Beyond Infinity: Buzz and the Journey to Lightyear,2.3506,7.006,249,2022-06-10,en,[99],False
 974961,Murder at Yellowstone City,Murder at Yellowstone City,2.3815,5.525,100,2022-06-24,en,"[37, 9648]",False
 1053831,Carrion,Raato,3.9679,6.0,2,2022-10-30,en,"[18, 14]",False
@@ -30291,14 +30291,14 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 952062,Recep Ivedik 7,Recep İvedik 7,3.914,5.8,76,2022-12-09,tr,[35],False
 846250,Fire Island,Fire Island,2.6236,6.887,313,2022-06-02,en,"[35, 10749]",False
 993145,Bullet Proof,Bullet Proof,3.9119,5.351,74,2022-08-19,en,"[28, 80]",False
-852438,Final Cut,Coupez !,2.6703,6.651,503,2022-05-18,fr,"[27, 35]",False
+852438,Final Cut,Coupez !,2.6703,6.64,504,2022-05-18,fr,"[27, 35]",False
 606402,Yaksha: Ruthless Operations,야차,3.8371,6.619,270,2022-04-08,ko,"[28, 80, 53]",False
 944864,The Takeover,The Takeover,3.901,5.699,214,2022-11-01,nl,"[28, 80, 53]",False
 648457,DEEMO Memorial Keys,DEEMO サクラノオト -あなたの奏でた音が、今も響く-,3.8937,7.632,19,2022-02-25,ja,"[16, 18, 10749, 9648, 14]",False
 931954,Venus,Venus,2.1793,6.178,292,2022-12-02,es,"[18, 27, 53]",False
 820697,The Five Devils,Les Cinq Diables,3.8833,6.721,235,2022-08-31,fr,"[18, 14, 10749]",False
 622082,In from the Side,In from the Side,3.883,6.672,93,2022-09-16,en,"[18, 10749]",False
-942881,Lonely Castle in the Mirror,かがみの孤城,2.9644,7.1,125,2022-12-23,ja,"[16, 18, 9648, 14]",False
+942881,Lonely Castle in the Mirror,かがみの孤城,2.9644,7.075,126,2022-12-23,ja,"[16, 18, 9648, 14]",False
 981567,LIMP,LIMP,3.8726,7.8,4,2022-05-29,en,"[27, 35]",False
 977163,Love Battle vs Bullfighting,มนต์รักวัวชน,3.871,3.7,3,2022-06-29,th,"[35, 10749]",False
 862734,Murder Party,Murder Party,3.8684,5.168,113,2022-03-09,fr,"[35, 80, 18, 9648]",False
@@ -30360,7 +30360,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 850002,Hidden,I fshehur,3.6871,5.2,2,2022-06-11,sq,"[18, 9648]",False
 934287,The Last Client,Klienten,3.6861,7.2,180,2022-06-20,da,"[53, 80]",False
 1730270,Cangkul,Cangkul,3.686,0.0,0,2022-01-01,en,[],False
-915931,Revoir Paris,Revoir Paris,2.5331,7.025,375,2022-09-07,fr,[18],False
+915931,Revoir Paris,Revoir Paris,2.5331,7.028,376,2022-09-07,fr,[18],False
 896499,Fruits Basket -prelude-,フルーツバスケット－prelude－,2.9586,6.9,51,2022-02-18,ja,"[16, 18, 10749]",False
 771077,Rise,En corps,3.6835,7.388,465,2022-03-30,fr,"[35, 18, 10751]",False
 477462,The Twin,The Twin,3.6835,5.765,255,2022-04-06,en,"[27, 9648]",False
@@ -39739,10 +39739,10 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 609681,The Marvels,The Marvels,16.1187,5.892,3823,2023-11-08,en,"[878, 12, 28]",False
 572802,Aquaman and the Lost Kingdom,Aquaman and the Lost Kingdom,15.3673,6.473,3815,2023-12-20,en,"[28, 12, 14]",False
 447277,The Little Mermaid,The Little Mermaid,11.7799,6.246,3481,2023-05-18,en,"[12, 10751, 14, 10749]",False
-614479,Insidious: The Red Door,Insidious: The Red Door,7.165,6.545,2229,2023-07-05,en,"[27, 53]",False
+614479,Insidious: The Red Door,Insidious: The Red Door,7.165,6.542,2230,2023-07-05,en,"[27, 53]",False
 615656,Meg 2: The Trench,Meg 2: The Trench,11.0299,6.322,4224,2023-08-02,en,"[28, 878, 27]",False
 934433,Scream VI,Scream VI,19.8549,6.901,3457,2023-03-08,en,"[27, 53, 80]",False
-850165,The Iron Claw,The Iron Claw,7.0124,7.5,1443,2023-12-21,en,"[18, 36]",False
+850165,The Iron Claw,The Iron Claw,7.0124,7.508,1444,2023-12-21,en,"[18, 36]",False
 695721,The Hunger Games: The Ballad of Songbirds & Snakes,The Hunger Games: The Ballad of Songbirds & Snakes,35.4314,6.941,4002,2023-11-15,en,"[878, 28, 12]",False
 507089,Five Nights at Freddy's,Five Nights at Freddy's,17.1604,7.235,5328,2023-10-25,en,"[27, 53]",False
 493529,Dungeons & Dragons: Honor Among Thieves,Dungeons & Dragons: Honor Among Thieves,13.8456,7.349,5144,2023-03-23,en,"[12, 14, 35]",False
@@ -39766,7 +39766,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1231767,Exchange Wife 2,교환아내 2,17.4461,6.0,1,2023-02-03,ko,"[10749, 18]",False
 840430,The Holdovers,The Holdovers,20.2255,7.647,2852,2023-10-27,en,"[18, 35]",False
 299054,Expend4bles,Expend4bles,8.5704,5.996,2035,2023-09-15,en,"[28, 12, 53]",False
-792293,Dumb Money,Dumb Money,5.4473,6.701,905,2023-09-15,en,"[36, 35, 18]",False
+792293,Dumb Money,Dumb Money,5.4473,6.701,906,2023-09-15,en,"[36, 35, 18]",False
 1083862,Resident Evil: Death Island,バイオハザード：デスアイランド,5.6998,7.288,1200,2023-06-22,ja,"[28, 16, 878, 27]",False
 753342,Napoleon,Napoleon,13.7972,6.295,3383,2023-11-22,en,"[36, 10752, 18]",False
 508883,The Boy and the Heron,君たちはどう生きるか,16.2339,7.382,2950,2023-07-14,ja,"[16, 14, 18]",False
@@ -39777,7 +39777,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 747188,Asteroid City,Asteroid City,9.9342,6.449,2749,2023-06-08,en,"[35, 18]",False
 945729,A Haunting in Venice,A Haunting in Venice,7.8655,6.556,3061,2023-09-13,en,"[9648, 53, 80]",False
 901362,Trolls Band Together,Trolls Band Together,8.9626,7.24,1056,2023-10-12,en,"[16, 10751, 10402, 14, 35, 12]",False
-677179,Creed III,Creed III,6.4641,7.072,3078,2023-03-01,en,"[18, 28]",False
+677179,Creed III,Creed III,6.4641,7.1,3078,2023-03-01,en,"[18, 28]",False
 848326,Rebel Moon - Part One: A Child of Fire,Rebel Moon - Part One: A Child of Fire,8.3401,6.205,2790,2023-12-15,en,"[878, 28, 12]",False
 565770,Blue Beetle,Blue Beetle,8.6413,6.596,3371,2023-08-16,en,"[28, 878, 12]",False
 906126,Society of the Snow,La sociedad de la nieve,8.6645,7.956,3774,2023-12-15,es,"[18, 36]",False
@@ -39791,9 +39791,9 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 700391,65,65,11.2367,5.935,3078,2023-03-02,en,"[28, 12, 878]",False
 467244,The Zone of Interest,The Zone of Interest,12.5124,7.014,2888,2023-12-15,en,"[18, 36, 10752]",False
 1025802,Drifter,Drifter,12.9865,5.2,13,2023-11-02,de,[18],False
-616747,Haunted Mansion,Haunted Mansion,6.8986,6.425,1321,2023-07-26,en,"[35, 18, 14]",False
-823482,Dream Scenario,Dream Scenario,5.641,6.642,1546,2023-11-10,en,"[35, 14]",False
-646389,Plane,Plane,8.048,6.888,2838,2023-01-11,en,"[28, 12, 53]",False
+616747,Haunted Mansion,Haunted Mansion,6.8986,6.425,1322,2023-07-26,en,"[35, 18, 14]",False
+823482,Dream Scenario,Dream Scenario,5.641,6.643,1547,2023-11-10,en,"[35, 14]",False
+646389,Plane,Plane,8.048,6.888,2839,2023-01-11,en,"[28, 12, 53]",False
 798286,Beau Is Afraid,Beau Is Afraid,7.9539,6.731,1482,2023-04-14,en,"[35, 12, 14]",False
 678512,Sound of Freedom,Sound of Freedom,6.9032,7.934,2920,2023-07-03,en,"[28, 18]",False
 912908,Strays,Strays,5.86,7.162,1076,2023-08-17,en,"[35, 12]",False
@@ -39805,7 +39805,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 868759,Ghosted,Ghosted,8.2126,6.851,2342,2023-04-18,en,"[28, 35, 10749]",False
 820525,After Everything,After Everything,5.6139,6.883,1034,2023-09-13,en,"[10749, 18]",False
 1076364,Carl's Date,Carl's Date,3.9697,7.4,469,2023-06-15,en,"[16, 10751, 35, 10749]",False
-994108,All of Us Strangers,All of Us Strangers,6.089,7.387,1146,2023-12-22,en,"[10749, 18, 14]",False
+994108,All of Us Strangers,All of Us Strangers,6.089,7.388,1147,2023-12-22,en,"[10749, 18, 14]",False
 877703,Teen Wolf: The Movie,Teen Wolf: The Movie,6.7263,7.418,1019,2023-01-18,en,"[28, 14, 10770]",False
 927107,The Bricklayer,The Bricklayer,4.3843,5.8,434,2023-12-14,en,"[28, 53]",False
 842675,The Wandering Earth II,流浪地球2,11.5112,7.305,789,2023-01-22,zh,"[878, 28, 12]",False
@@ -39822,12 +39822,12 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 536437,Hypnotic,Hypnotic,5.7123,6.176,1612,2023-05-11,en,"[9648, 878, 53]",False
 638974,Murder Mystery 2,Murder Mystery 2,5.3797,6.336,2111,2023-03-28,en,"[35, 9648, 80, 28, 12]",False
 722149,Luther: The Fallen Sun,Luther: The Fallen Sun,4.592,6.602,1202,2023-02-24,en,"[80, 9648, 53]",False
-635910,The Last Voyage of the Demeter,The Last Voyage of the Demeter,7.0428,6.706,2119,2023-08-09,en,"[27, 14]",False
+635910,The Last Voyage of the Demeter,The Last Voyage of the Demeter,7.0428,6.705,2120,2023-08-09,en,"[27, 14]",False
 838240,Robot Dreams,Robot Dreams,7.2368,7.95,900,2023-12-06,es,"[16, 18, 35, 878]",False
-631842,Knock at the Cabin,Knock at the Cabin,6.5036,6.235,3306,2023-02-01,en,"[53, 27, 9648]",False
+631842,Knock at the Cabin,Knock at the Cabin,6.5036,6.2,3307,2023-02-01,en,"[53, 27, 9648]",False
 862968,Pain Hustlers,Pain Hustlers,3.2363,6.639,863,2023-10-20,en,[18],False
 1071215,Thanksgiving,Thanksgiving,10.3475,6.458,1734,2023-11-16,en,"[27, 9648]",False
-820609,No One Will Save You,No One Will Save You,6.8838,6.7,1685,2023-09-21,en,"[27, 878]",False
+820609,No One Will Save You,No One Will Save You,6.8838,6.7,1686,2023-09-21,en,"[27, 878]",False
 881164,Boston Strangler,Boston Strangler,3.976,6.619,897,2023-03-16,en,"[80, 9648, 53, 36]",False
 839369,May December,May December,11.1049,6.571,1127,2023-11-16,en,[18],False
 974931,Totally Killer,Totally Killer,6.8422,6.762,1268,2023-09-28,en,"[27, 35, 878]",False
@@ -39839,7 +39839,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 760774,One Life,One Life,5.9273,7.762,1031,2023-12-21,en,"[36, 18]",False
 758336,Love Again,Love Again,3.449,6.721,504,2023-05-04,en,"[10749, 18, 35]",False
 1099639,The Temptation of the Mature 50s Mother-in-law,50대 묵은지 장모님의 유혹,3.8721,7.4,7,2023-02-03,ko,"[10749, 18]",False
-1020006,Priscilla,Priscilla,6.493,6.678,1187,2023-10-27,en,[18],False
+1020006,Priscilla,Priscilla,6.493,6.7,1187,2023-10-27,en,[18],False
 455476,Knights of the Zodiac,Knights of the Zodiac,4.0667,6.258,1354,2023-04-27,en,"[14, 28, 878]",False
 955555,The Roundup: No Way Out,범죄도시 3,6.8721,7.24,598,2023-05-31,ko,"[28, 80, 53]",False
 1173558,Burning Betrayal,O Lado Bom de Ser Traída,5.2681,6.2,260,2023-10-25,pt,"[18, 9648, 10749]",False
@@ -39851,7 +39851,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 812225,Black Clover: Sword of the Wizard King,映画 ブラッククローバー 魔法帝の剣,12.1105,8.1,449,2023-06-16,ja,"[16, 14, 28, 12]",False
 558915,The Color Purple,The Color Purple,5.5379,6.986,388,2023-12-25,en,[18],False
 816904,Mummies,Momias,7.4027,6.9,525,2023-01-05,es,"[16, 12, 14, 10751, 35]",False
-807172,The Exorcist: Believer,The Exorcist: Believer,6.2716,5.779,1373,2023-10-04,en,[27],False
+807172,The Exorcist: Believer,The Exorcist: Believer,6.2716,5.8,1373,2023-10-04,en,[27],False
 891699,Silent Night,Silent Night,6.6482,6.118,1013,2023-11-30,en,"[28, 53, 80, 18]",False
 457332,Hidden Strike,Hidden Strike,4.9317,6.839,1134,2023-07-06,en,"[28, 35, 53, 12]",False
 990140,Sakra,天龍八部之喬峰傳,5.2997,6.476,208,2023-01-16,cn,"[28, 12]",False
@@ -39862,7 +39862,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 812037,Last Summer,L'Été dernier,5.5196,6.052,259,2023-09-13,fr,[18],False
 921636,The Out-Laws,The Out-Laws,4.2022,5.973,878,2023-07-07,en,"[10749, 28, 35]",False
 1139979,The Wonderful World of Mickey Mouse: Steamboat Silly,The Wonderful World of Mickey Mouse: Steamboat Silly,8.6929,6.967,45,2023-07-28,en,"[16, 35, 10751]",False
-667216,Infinity Pool,Infinity Pool,5.9928,6.023,1179,2023-01-27,en,"[27, 878, 53]",False
+667216,Infinity Pool,Infinity Pool,5.9928,6.022,1180,2023-01-27,en,"[27, 878, 53]",False
 744857,When Evil Lurks,Cuando acecha la maldad,6.4577,7.2,1657,2023-10-05,es,"[27, 53]",False
 832502,The Monkey King,The Monkey King,4.4853,6.532,387,2023-07-30,en,"[16, 14, 12, 10751, 35]",False
 878361,Big George Foreman,Big George Foreman,4.7615,7.646,395,2023-04-27,en,"[36, 18]",False
@@ -39880,11 +39880,11 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 717930,Kandahar,Kandahar,6.3204,6.748,1361,2023-05-25,en,"[28, 53, 10752]",False
 944401,Dogman,Dogman,4.8766,7.822,1501,2023-09-27,fr,"[28, 18, 80]",False
 1075794,Leo,Leo,5.8385,7.33,1449,2023-11-17,en,"[16, 35, 10751]",False
-948713,The Last Kingdom: Seven Kings Must Die,The Last Kingdom: Seven Kings Must Die,5.5528,7.228,922,2023-04-14,en,"[28, 12, 10752]",False
+948713,The Last Kingdom: Seven Kings Must Die,The Last Kingdom: Seven Kings Must Die,5.5528,7.228,923,2023-04-14,en,"[28, 12, 10752]",False
 1192548,Hannah Waddingham: Home for Christmas,Hannah Waddingham: Home for Christmas,2.9413,6.2,22,2023-11-21,en,[10402],False
 910571,Fair Play,Fair Play,4.6556,6.346,689,2023-09-28,en,"[18, 53, 10749]",False
 768362,Missing,Missing,6.2057,7.4,1407,2023-01-19,en,"[18, 9648, 53]",False
-552688,The Mother,The Mother,6.48,6.582,1503,2023-05-04,en,"[28, 53]",False
+552688,The Mother,The Mother,6.48,6.581,1504,2023-05-04,en,"[28, 53]",False
 814776,Bottoms,Bottoms,5.05,6.759,990,2023-08-25,en,[35],False
 1058699,STILL: A Michael J. Fox Movie,STILL: A Michael J. Fox Movie,3.9556,7.822,273,2023-01-20,en,[99],False
 1089791,The Trace of Your Lips,La huella de unos labios,8.0128,4.667,12,2023-06-17,es,"[18, 10749]",False
@@ -49709,7 +49709,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 693134,Dune: Part Two,Dune: Part Two,82.7078,8.145,9219,2024-02-27,en,"[878, 12]",False
 1525963,Debtor’s Wife,채무자의 아내,41.0816,0.0,0,2024-12-26,ko,[],False
 1022789,Inside Out 2,Inside Out 2,30.6987,7.534,7246,2024-06-11,en,"[16, 12, 35, 10751]",False
-1241982,Moana 2,Moana 2,14.4164,6.996,3402,2024-11-21,en,"[12, 16, 35, 10751, 14]",False
+1241982,Moana 2,Moana 2,14.4164,6.996,3403,2024-11-21,en,"[12, 16, 35, 10751, 14]",False
 912649,Venom: The Last Dance,Venom: The Last Dance,15.714,6.656,4739,2024-10-22,en,"[878, 28, 12]",False
 933260,The Substance,The Substance,22.78,7.13,6913,2024-09-18,en,"[27, 878]",False
 939243,Sonic the Hedgehog 3,Sonic the Hedgehog 3,22.4021,7.588,3584,2024-12-19,en,"[28, 878, 35, 10751]",False
@@ -49717,27 +49717,27 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 549509,The Brutalist,The Brutalist,10.9807,6.922,1951,2024-12-20,en,[18],False
 539972,Kraven the Hunter,Kraven the Hunter,12.4141,6.396,2634,2024-12-11,en,"[28, 12, 53]",False
 866398,The Beekeeper,The Beekeeper,15.4162,7.272,4775,2024-01-08,en,"[28, 80, 53]",False
-653346,Kingdom of the Planet of the Apes,Kingdom of the Planet of the Apes,13.9543,7.036,4637,2024-05-08,en,"[878, 12, 28]",False
+653346,Kingdom of the Planet of the Apes,Kingdom of the Planet of the Apes,13.9543,7.035,4638,2024-05-08,en,"[878, 12, 28]",False
 519182,Despicable Me 4,Despicable Me 4,17.4108,6.946,3493,2024-06-20,en,"[16, 35, 28, 878, 10751]",False
-1244492,Look Back,ルックバック,12.04,8.214,758,2024-06-28,ja,"[16, 18]",False
+1244492,Look Back,ルックバック,12.04,8.219,760,2024-06-28,ja,"[16, 18]",False
 845781,Red One,Red One,25.5306,6.92,3306,2024-10-31,en,"[28, 12, 35, 14]",False
 786892,Furiosa: A Mad Max Saga,Furiosa: A Mad Max Saga,19.0768,7.4,5477,2024-05-22,en,"[28, 878, 12]",False
 945961,Alien: Romulus,Alien: Romulus,17.8759,7.152,5139,2024-08-13,en,"[27, 878]",False
-558449,Gladiator II,Gladiator II,13.3091,6.577,4968,2024-11-13,en,"[28, 12, 18]",False
+558449,Gladiator II,Gladiator II,13.3091,6.577,4969,2024-11-13,en,"[28, 12, 18]",False
 799583,The Ministry of Ungentlemanly Warfare,The Ministry of Ungentlemanly Warfare,13.7403,6.985,2230,2024-04-18,en,"[28, 35, 10752]",False
-1011985,Kung Fu Panda 4,Kung Fu Panda 4,14.7429,6.971,3785,2024-03-02,en,"[16, 35, 12, 28, 10751]",False
+1011985,Kung Fu Panda 4,Kung Fu Panda 4,14.7429,6.971,3786,2024-03-02,en,"[16, 35, 12, 28, 10751]",False
 359410,Road House,Road House,16.7069,6.907,3387,2024-03-08,en,"[28, 53, 18]",False
 823464,Godzilla x Kong: The New Empire,Godzilla x Kong: The New Empire,21.6619,7.017,5033,2024-03-27,en,"[28, 12, 878]",False
 402431,Wicked,Wicked,21.7868,6.901,3389,2024-11-20,en,"[18, 10749, 14]",False
-746036,The Fall Guy,The Fall Guy,14.7378,6.94,4265,2024-04-24,en,"[28, 35, 10749]",False
+746036,The Fall Guy,The Fall Guy,14.7378,6.94,4266,2024-04-24,en,"[28, 35, 10749]",False
 1064213,Anora,Anora,22.4949,7.077,3754,2024-10-14,en,"[18, 35, 10749]",False
 698687,Transformers One,Transformers One,13.9628,7.975,1885,2024-09-11,en,"[16, 878, 12, 10751]",False
 1100782,Smile 2,Smile 2,11.8272,6.598,2492,2024-10-16,en,"[27, 9648]",False
 1156593,Your Fault,Culpa tuya,8.6191,7.098,1663,2024-12-26,es,"[18, 10749]",False
-929590,Civil War,Civil War,13.8378,6.842,4801,2024-04-10,en,"[10752, 28, 18]",False
-889737,Joker: Folie à Deux,Joker: Folie à Deux,14.5035,5.397,3199,2024-10-01,en,"[18, 80, 53]",False
+929590,Civil War,Civil War,13.8378,6.843,4803,2024-04-10,en,"[10752, 28, 18]",False
+889737,Joker: Folie à Deux,Joker: Folie à Deux,14.5035,5.396,3200,2024-10-01,en,"[18, 80, 53]",False
 917496,Beetlejuice Beetlejuice,Beetlejuice Beetlejuice,10.9261,6.905,3501,2024-09-04,en,"[35, 14, 27]",False
-573435,Bad Boys: Ride or Die,Bad Boys: Ride or Die,14.0751,7.302,3588,2024-06-05,en,"[28, 35, 80]",False
+573435,Bad Boys: Ride or Die,Bad Boys: Ride or Die,14.0751,7.301,3590,2024-06-05,en,"[28, 35, 80]",False
 426063,Nosferatu,Nosferatu,16.2872,6.74,4248,2024-12-25,en,"[27, 14]",False
 843527,The Idea of You,The Idea of You,11.3061,7.221,2100,2024-05-02,en,"[35, 10749, 18]",False
 1064028,Subservience,Subservience,7.4557,6.6,1187,2024-08-15,en,"[27, 878, 53]",False
@@ -49753,7 +49753,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 840705,Blink Twice,Blink Twice,8.0783,6.679,2168,2024-08-21,en,"[9648, 53]",False
 1114513,Speak No Evil,Speak No Evil,7.6024,7.077,2467,2024-09-11,en,"[27, 53]",False
 1232449,Young Hearts,Young Hearts,13.3395,8.6,342,2024-10-26,nl,"[18, 10749]",False
-823219,Flow,Straume,14.7774,8.047,3239,2024-08-29,lv,"[12, 16, 10751, 14]",False
+823219,Flow,Straume,14.7774,8.045,3242,2024-08-29,lv,"[12, 16, 10751, 14]",False
 763215,Damsel,Damsel,7.7343,6.965,3023,2024-03-07,en,"[14, 28, 12]",False
 839033,The Lord of the Rings: The War of the Rohirrim,The Lord of the Rings: The War of the Rohirrim,10.9586,6.491,1008,2024-12-05,en,"[16, 14, 12, 28]",False
 1097549,Babygirl,Babygirl,7.5607,5.713,1380,2024-12-25,en,"[10749, 53]",False
@@ -49773,7 +49773,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 437342,The First Omen,The First Omen,7.7494,6.789,1463,2024-04-03,en,"[27, 9648]",False
 1079485,Winnie-the-Pooh: Blood and Honey 2,Winnie-the-Pooh: Blood and Honey 2,5.6019,5.808,529,2024-03-26,en,[27],False
 1252309,Tell Me What You Want,Pídeme lo que quieras,8.6086,6.049,335,2024-11-29,es,"[10749, 18]",False
-1084736,The Count of Monte Cristo,Le Comte de Monte-Cristo,12.5399,7.888,2218,2024-06-28,fr,"[12, 28, 18]",False
+1084736,The Count of Monte Cristo,Le Comte de Monte-Cristo,12.5399,7.886,2220,2024-06-28,fr,"[12, 28, 18]",False
 1005331,Carry-On,Carry-On,7.8368,6.855,3068,2024-12-05,en,"[53, 28]",False
 365177,Borderlands,Borderlands,8.8011,5.489,1635,2024-08-07,en,"[28, 878, 35]",False
 1013850,A Real Pain,A Real Pain,13.0609,6.799,1629,2024-11-01,en,"[35, 18]",False
@@ -49785,7 +49785,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1118031,Apocalypse Z: The Beginning of the End,Apocalipsis Z: el principio del fin,7.0429,6.8,1395,2024-10-04,es,"[18, 28, 27]",False
 1100099,We Live in Time,We Live in Time,8.2867,7.214,1483,2024-10-10,en,"[10749, 18]",False
 1094138,Jackpot!,Jackpot!,6.2819,6.32,874,2024-08-13,en,"[35, 28]",False
-1125510,The Platform 2,El hoyo 2,5.5775,5.549,1545,2024-09-27,es,"[878, 27, 53]",False
+1125510,The Platform 2,El hoyo 2,5.5775,5.547,1547,2024-09-27,es,"[878, 27, 53]",False
 1229898,"MoviePass, MovieCrash","MoviePass, MovieCrash",13.0327,6.624,37,2024-03-09,en,[99],False
 507241,The Killer's Game,The Killer's Game,5.2422,6.422,626,2024-09-12,en,"[28, 35, 53]",False
 974262,Descendants: The Rise of Red,Descendants: The Rise of Red,9.64,6.708,544,2024-07-11,en,"[14, 12, 10751, 35]",False
@@ -49822,7 +49822,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 774531,Young Woman and the Sea,Young Woman and the Sea,5.1204,7.842,483,2024-05-31,en,"[36, 18]",False
 932086,Horizon: An American Saga - Chapter 1,Horizon: An American Saga - Chapter 1,5.2083,6.798,726,2024-06-26,en,"[37, 18]",False
 1008953,Incoming,Incoming,5.2055,6.328,419,2024-08-22,en,[35],False
-1064486,Memoir of a Snail,Memoir of a Snail,6.3995,8.063,877,2024-10-17,en,"[16, 35, 18]",False
+1064486,Memoir of a Snail,Memoir of a Snail,6.3995,8.062,878,2024-10-17,en,"[16, 35, 18]",False
 280180,Beverly Hills Cop: Axel F,Beverly Hills Cop: Axel F,7.9228,6.61,1590,2024-06-20,en,"[28, 35, 80]",False
 719221,Tarot,Tarot,6.6791,6.315,1512,2024-05-01,en,[27],False
 592831,Megalopolis,Megalopolis,6.8887,5.124,1112,2024-09-25,en,"[878, 18, 14]",False
@@ -59694,10 +59694,10 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1233413,Sinners,Sinners,26.236,7.522,5715,2025-04-16,en,"[27, 28, 53]",False
 1242898,Predator: Badlands,Predator: Badlands,17.1817,7.833,3987,2025-11-05,en,"[28, 878, 12]",False
 986056,Thunderbolts*,Thunderbolts*,35.5839,7.284,4449,2025-04-30,en,"[28, 878, 12]",False
-798645,The Running Man,The Running Man,13.9745,6.685,2175,2025-11-11,en,"[28, 53, 878]",False
+798645,The Running Man,The Running Man,13.9745,6.682,2176,2025-11-11,en,"[28, 53, 878]",False
 447273,Snow White,Snow White,14.8864,4.222,1809,2025-03-19,en,"[10751, 14]",False
 1087192,How to Train Your Dragon,How to Train Your Dragon,19.4278,7.916,3293,2025-06-06,en,"[14, 10751, 28, 12]",False
-552524,Lilo & Stitch,Lilo & Stitch,13.4892,7.167,2384,2025-05-17,en,"[10751, 878, 35]",False
+552524,Lilo & Stitch,Lilo & Stitch,13.4892,7.166,2385,2025-05-17,en,"[10751, 878, 35]",False
 950396,The Gorge,The Gorge,17.6958,7.704,4497,2025-02-13,en,"[10749, 878, 53]",False
 1218925,Chainsaw Man - The Movie: Reze Arc,劇場版 チェンソーマン レゼ篇,27.5421,8.552,1364,2025-09-19,ja,"[16, 28, 10749, 14]",False
 1100988,28 Years Later,28 Years Later,15.8769,6.594,3229,2025-06-18,en,"[27, 53, 878]",False
@@ -59707,7 +59707,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1197306,A Working Man,A Working Man,14.8754,6.652,2206,2025-03-26,en,"[28, 80, 53]",False
 967941,Wicked: For Good,Wicked: For Good,11.847,6.569,1270,2025-11-19,en,"[14, 12, 18]",False
 425274,Now You See Me: Now You Don't,Now You See Me: Now You Don't,17.1481,6.425,2018,2025-11-12,en,"[80, 53]",False
-1175942,The Bad Guys 2,The Bad Guys 2,12.2766,7.584,983,2025-07-24,en,"[10751, 35, 80, 12, 16, 28]",False
+1175942,The Bad Guys 2,The Bad Guys 2,12.2766,7.581,984,2025-07-24,en,"[10751, 35, 80, 12, 16, 28]",False
 1489187,You Drive Me Crazy,Сводишь с ума,8.0561,7.707,58,2025-10-09,ru,"[35, 10749, 14]",False
 1035259,The Naked Gun,The Naked Gun,10.5761,6.339,2148,2025-07-30,en,"[35, 80, 28]",False
 1087891,The Amateur,The Amateur,8.6632,6.909,1913,2025-04-09,en,"[53, 28]",False
@@ -59723,17 +59723,17 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 870028,The Accountant²,The Accountant²,10.0764,7.057,2093,2025-04-23,en,"[9648, 80, 53]",False
 941109,Play Dirty,Play Dirty,8.1943,6.533,767,2025-09-30,en,"[80, 28, 53, 18]",False
 1446474,Revenge of the Boogeyman,Revenge of the Boogeyman,21.5848,4.583,6,2025-03-18,en,"[27, 35]",False
-1151031,Bring Her Back,Bring Her Back,11.8194,7.311,2132,2025-05-19,en,[27],False
-1007734,Nobody 2,Nobody 2,12.0907,6.898,2029,2025-08-13,en,"[28, 53, 80]",False
+1151031,Bring Her Back,Bring Her Back,11.8194,7.311,2134,2025-05-19,en,[27],False
+1007734,Nobody 2,Nobody 2,12.0907,6.898,2031,2025-08-13,en,"[28, 53, 80]",False
 1125257,Freakier Friday,Freakier Friday,6.8622,6.739,848,2025-08-06,en,"[35, 14, 10751]",False
 1233575,Black Bag,Black Bag,11.2331,6.378,1494,2025-03-12,en,"[9648, 53]",False
 1246049,Dracula,Dracula,11.2716,7.272,1633,2025-07-30,fr,"[27, 14, 10749]",False
 991494,The SpongeBob Movie: Search for SquarePants,The SpongeBob Movie: Search for SquarePants,9.5104,6.75,378,2025-12-16,en,"[12, 10751, 16, 35, 14]",False
 974573,Another Simple Favor,Another Simple Favor,7.3919,5.789,586,2025-03-07,en,"[35, 53, 9648]",False
 1124620,The Monkey,The Monkey,8.5539,5.977,1570,2025-02-10,en,"[27, 35]",False
-533533,Tron: Ares,Tron: Ares,10.5155,6.427,1774,2025-10-08,en,"[878, 12, 28]",False
+533533,Tron: Ares,Tron: Ares,10.5155,6.424,1776,2025-10-08,en,"[878, 12, 28]",False
 1214028,Kangaroo,Kangaroo,2.1602,6.836,61,2025-08-21,el,"[10751, 35]",False
-1022787,Elio,Elio,12.3171,6.912,1210,2025-06-18,en,"[16, 12, 878, 10751, 35]",False
+1022787,Elio,Elio,12.3171,6.909,1211,2025-06-18,en,"[16, 12, 878, 10751, 35]",False
 1197137,Black Phone 2,Black Phone 2,8.26,6.6,1452,2025-10-15,en,"[27, 53]",False
 1011477,Karate Kid: Legends,Karate Kid: Legends,11.0517,6.971,1374,2025-05-08,en,"[28, 12, 18]",False
 1119878,Ice Road: Vengeance,Ice Road: Vengeance,7.3577,6.144,703,2025-06-27,en,"[28, 53, 18]",False
@@ -59748,8 +59748,8 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1228246,Five Nights at Freddy's 2,Five Nights at Freddy's 2,14.0558,6.55,1282,2025-12-03,en,"[27, 53]",False
 1569947,The Priest: Thanksgiving Massacre,The Priest: Thanksgiving Massacre,18.2133,3.784,74,2025-08-08,en,[27],False
 812583,Wake Up Dead Man: A Knives Out Mystery,Wake Up Dead Man: A Knives Out Mystery,15.9429,7.213,3188,2025-11-26,en,"[53, 9648, 35]",False
-858024,Hamnet,Hamnet,12.0143,7.7,1814,2025-11-26,en,"[18, 10749]",False
-1294203,My Fault: London,My Fault: London,11.4858,7.365,646,2025-02-12,en,"[18, 10749]",False
+858024,Hamnet,Hamnet,12.0143,7.736,1814,2025-11-26,en,"[18, 10749]",False
+1294203,My Fault: London,My Fault: London,11.4858,7.369,647,2025-02-12,en,"[18, 10749]",False
 1769023,Margarita Island,Isla Margarita,17.7342,0.0,0,2025-06-20,es,[18],False
 1239193,Deep Cover,Deep Cover,6.4863,6.706,694,2025-06-12,en,"[28, 35, 80]",False
 1242419,Roofman,Roofman,10.6215,7.034,1164,2025-10-06,en,"[80, 35, 18]",False
@@ -59761,10 +59761,10 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1299655,Blue Moon,Blue Moon,5.9155,6.7,370,2025-10-17,en,"[36, 18]",False
 1387382,Hunting Season,Hunting Season,7.6607,7.279,517,2025-12-05,en,"[28, 18, 53]",False
 1272149,Bridget Jones: Mad About the Boy,Bridget Jones: Mad About the Boy,8.7098,6.322,626,2025-02-12,en,"[10749, 35, 18]",False
-1214931,Nuremberg,Nuremberg,11.5558,7.573,1616,2025-11-06,en,"[36, 18]",False
+1214931,Nuremberg,Nuremberg,11.5558,7.6,1616,2025-11-06,en,"[36, 18]",False
 1539104,JUJUTSU KAISEN: Execution,劇場版 呪術廻戦「渋谷事変 特別編集版」×「死滅回游 先行上映」,5.9922,6.161,127,2025-11-07,ja,"[16, 28, 14]",False
 1236470,The Lost Bus,The Lost Bus,6.3485,7.026,895,2025-09-19,en,"[18, 53]",False
-1232546,Until Dawn,Until Dawn,10.7046,6.239,1700,2025-04-23,en,"[27, 9648]",False
+1232546,Until Dawn,Until Dawn,10.7046,6.239,1701,2025-04-23,en,"[27, 9648]",False
 1223601,Sisu: Road to Revenge,Sisu 2,7.0208,7.269,983,2025-10-21,fi,"[28, 10752, 53]",False
 1071585,M3GAN 2.0,M3GAN 2.0,6.8878,7.091,1594,2025-06-25,en,"[28, 878, 53]",False
 1106289,The Pickup,The Pickup,3.9629,6.371,535,2025-07-27,en,"[28, 35, 80]",False
@@ -59782,7 +59782,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1126166,Flight Risk,Flight Risk,6.9422,5.886,1289,2025-01-22,en,"[28, 53]",False
 1098006,Fountain of Youth,Fountain of Youth,8.3546,6.218,1100,2025-05-19,en,"[12, 28]",False
 1265063,After the Hunt,After the Hunt,4.9678,5.654,553,2025-10-09,en,[18],False
-1259102,Eternity,Eternity,11.0102,7.112,956,2025-11-10,en,"[10749, 35, 18]",False
+1259102,Eternity,Eternity,11.0102,7.11,957,2025-11-10,en,"[10749, 35, 18]",False
 1248226,Playdate,Playdate,8.6288,6.147,747,2025-11-04,en,"[28, 35]",False
 1284120,The Ugly Stepsister,Den stygge stesøsteren,9.9079,7.3,1417,2025-03-07,no,"[27, 35, 18]",False
 1241921,A Big Bold Beautiful Journey,A Big Bold Beautiful Journey,5.9571,6.141,463,2025-09-17,en,"[10749, 14, 18]",False
@@ -59853,7 +59853,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1069905,Jay Kelly,Jay Kelly,4.8826,6.124,498,2025-11-14,en,"[18, 35]",False
 1272166,Ballad of a Small Player,Ballad of a Small Player,4.6761,5.778,387,2025-10-15,en,"[80, 18]",False
 1476292,Kalakal,Kalakal,10.0662,6.7,10,2025-06-13,tl,"[18, 10749]",False
-1097311,Echo Valley,Echo Valley,2.8991,6.446,450,2025-06-13,en,"[53, 18]",False
+1097311,Echo Valley,Echo Valley,2.8991,6.447,451,2025-06-13,en,"[53, 18]",False
 1205515,"Sorry, Baby","Sorry, Baby",9.3976,6.963,403,2025-06-27,en,"[18, 35]",False
 1235746,Dead of Winter,Dead of Winter,4.6466,6.5,531,2025-09-23,en,"[53, 28]",False
 1510795,"Shake, Rattle & Roll: Evil Origins","Shake, Rattle & Roll: Evil Origins",9.9529,6.0,23,2025-12-25,tl,[27],False
@@ -60405,7 +60405,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1614973,여제자,여제자,4.0332,0.0,0,2025-01-01,ko,[],False
 1421461,Ladies & Gentlemen... 50 Years of SNL Music,Ladies & Gentlemen... 50 Years of SNL Music,2.6031,7.667,24,2025-01-27,en,"[10402, 99, 10770]",False
 1241934,Mob Cops,Mob Cops,4.0319,5.897,34,2025-04-25,en,"[80, 18]",False
-1365683,Primavera,Primavera,3.4818,7.0,123,2025-12-04,it,"[36, 18, 10402]",False
+1365683,Primavera,Primavera,3.4818,7.032,124,2025-12-04,it,"[36, 18, 10402]",False
 1401905,Don't Die: The Man Who Wants to Live Forever,Don't Die: The Man Who Wants to Live Forever,4.0291,6.262,82,2025-01-01,en,[99],False
 1556834,Lost Horizon,Lost Horizon,4.0276,5.886,22,2025-11-28,en,"[28, 12, 53, 10752]",False
 1470329,Another World,世外,4.024,7.4,10,2025-10-29,cn,"[16, 18, 14]",False
@@ -69717,7 +69717,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1284186,Sacrifice,Sacrifice,9.0814,5.5,187,2026-08-12,en,"[12, 35, 28]",False
 1723013,Hibla 2,Hibla 2,42.1443,3.0,1,2026-06-30,tl,[18],False
 1439930,The Punisher: One Last Kill,The Punisher: One Last Kill,15.8142,8.212,2465,2026-05-12,en,"[28, 18, 80]",False
-1288059,I Want Your Sex,I Want Your Sex,41.6818,6.059,85,2026-07-29,en,[35],False
+1288059,I Want Your Sex,I Want Your Sex,15.4359,5.9,151,2026-07-29,en,"[35, 53, 9648]",False
 1265609,War Machine,War Machine,14.6791,7.49,2802,2026-02-12,en,"[28, 878, 53]",False
 931285,Mortal Kombat II,Mortal Kombat II,18.3403,7.696,2854,2026-05-06,en,"[28, 14, 12]",False
 1301421,The Sheep Detectives,The Sheep Detectives,20.8498,7.85,2012,2026-04-30,en,"[35, 9648, 10751]",False
@@ -69725,7 +69725,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 950028,The Invite,The Invite,28.1218,7.19,1083,2026-06-25,en,"[35, 18, 10749]",False
 1656489,Sultana,Sultana,38.51,6.0,4,2026-04-17,tr,"[18, 10402]",False
 1375441,Primetime,Primetime,23.6896,6.672,572,2026-09-23,en,"[53, 18, 80]",False
-1433367,One Night Only,One Night Only,10.9635,6.5,300,2026-08-06,en,"[10749, 35]",False
+1433367,One Night Only,One Night Only,10.9635,6.512,301,2026-08-06,en,"[10749, 35]",False
 1329016,Tony,Tony,11.145,7.159,290,2026-08-07,en,"[18, 35]",False
 1304313,Lee Cronin's The Mummy,Lee Cronin's The Mummy,14.7104,7.781,2917,2026-04-15,en,"[27, 9648]",False
 1171145,Crime 101,Crime 101,11.9035,7.01,1537,2026-02-11,en,"[80, 53]",False
@@ -69840,7 +69840,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1290417,Thrash,Thrash,6.3337,6.102,897,2026-04-09,en,"[27, 53]",False
 1721914,Ni contigo ni sin mí,Ni contigo ni sin mí,16.1351,4.7,3,2026-07-17,es,[35],False
 1484222,In the Name of Love,อัศจรรย์วันทอง,17.5451,1.0,1,2026-09-03,th,"[18, 10749, 14, 35]",False
-1601243,Oscar Shaw,Oscar Shaw,6.9583,6.935,54,2026-01-09,en,"[28, 80, 53, 37]",False
+1601243,Oscar Shaw,Oscar Shaw,6.9583,6.991,55,2026-01-09,en,"[28, 80, 53, 37]",False
 1363387,Saccharine,Saccharine,15.8565,6.893,183,2026-05-22,en,[27],False
 1477317,Your Fault: London,Your Fault: London,7.1106,7.439,213,2026-06-17,en,"[10749, 18]",False
 1545621,Detective Conan: Fallen Angel of the Highway,名探偵コナン ハイウェイの堕天使,13.9214,6.845,29,2026-04-10,ja,"[28, 16, 9648, 80]",False
@@ -69916,7 +69916,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1268127,Humint,휴민트,11.4072,7.438,184,2026-02-11,ko,"[53, 28, 18]",False
 1444454,Diary of a Mad Old Man,Diary of a Mad Old Man,11.4066,0.0,0,2026-09-11,ja,[18],False
 791523,Wildwood,Wildwood,110.4836,8.3,394,2026-10-22,en,"[16, 12, 14]",False
-1391021,Once Upon a Time in the Middle East,欢迎来龙餐馆,11.3053,9.073,41,2026-08-08,zh,"[18, 10752]",False
+1391021,Once Upon a Time in the Middle East,欢迎来龙餐馆,13.9944,8.627,75,2026-08-08,zh,"[18, 10752]",False
 1516102,Sri Sri,Sri Sri,11.2949,0.0,0,2026-12-03,te,"[10749, 18]",False
 1198984,We Bury the Dead,We Bury the Dead,6.4,6.1,450,2026-01-01,en,"[27, 53]",False
 1729723,Yellow Mirror,Yellow Mirror,11.2586,8.089,62,2026-08-26,en,"[16, 35, 878]",False
@@ -69977,7 +69977,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1381071,Godzilla Minus Zero,ゴジラ-0.0,51.5805,7.63,355,2026-11-03,ja,"[878, 27, 28]",False
 1074074,The Beloved,El ser querido,5.7164,7.045,143,2026-05-16,es,[18],False
 1447853,Oasis: Don't Look Back in Anger,Oasis: Don't Look Back in Anger,9.3474,7.4,19,2026-09-09,en,"[99, 10402]",False
-539745,Animal Farm,Animal Farm,5.3021,6.231,130,2026-04-30,en,"[16, 35, 18, 10751, 878]",False
+539745,Animal Farm,Animal Farm,5.3021,6.2,130,2026-04-30,en,"[16, 35, 18, 10751, 878]",False
 1340076,Untitled Home Invasion Romance,Untitled Home Invasion Romance,9.3126,5.623,53,2026-01-27,en,"[35, 28, 53, 10749, 27]",False
 1450527,Forbidden Fruits,Forbidden Fruits,5.8701,5.724,123,2026-03-26,en,"[27, 35]",False
 1627792,Sagaran,Sagaran,9.196,4.5,2,2026-02-06,tl,[18],False
@@ -70069,7 +70069,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1770872,Casi Algo,Casi Algo,7.3118,0.0,0,2026-06-10,en,[],False
 1509381,Oradour,Oradour,7.2958,5.4,9,2026-08-30,fr,"[18, 36, 10770, 10752]",False
 1507796,On the Sea,On the Sea,7.2899,6.8,15,2026-07-24,en,"[18, 10749]",False
-1492640,UNABOMBER,UNABOMBER,10.772,6.559,657,2026-09-25,en,"[53, 18, 80]",False
+1492640,UNABOMBER,UNABOMBER,10.772,6.555,658,2026-09-25,en,"[53, 18, 80]",False
 1275215,Aves de Corral,Aves de Corral,7.2714,4.5,4,2026-03-06,es,"[35, 80, 18]",False
 1519320,AEW All In 2026: London,AEW All In 2026: London,7.2618,9.2,8,2026-08-30,en,[],False
 1307373,Wasteman,Wasteman,4.7755,7.413,161,2026-02-20,en,"[80, 18, 53]",False
@@ -70157,7 +70157,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1634949,Lorne,Lorne,6.1256,7.1,17,2026-04-17,en,[99],False
 1323625,Night Patrol,Night Patrol,6.1137,4.906,106,2026-01-16,en,"[27, 9648]",False
 1395111,Sekawan Limo 2: Gunung Klawih,Sekawan Limo 2: Gunung Klawih,6.1087,7.1,5,2026-05-27,jv,"[12, 35, 14, 27]",False
-1437396,Your Mother Your Mother Your Mother,Your Mother Your Mother Your Mother,13.7781,6.6,116,2026-09-25,en,"[18, 80, 53]",False
+1437396,Your Mother Your Mother Your Mother,Your Mother Your Mother Your Mother,13.7781,6.568,117,2026-09-25,en,"[18, 80, 53]",False
 1730821,레즈비언 부부의 아내 불륜,레즈비언 부부의 아내 불륜,5.1529,0.0,0,2026-07-17,ko,[],False
 1693436,Pinay Kamasutra,Pinay Kamasutra,6.0658,4.0,1,2026-05-19,tl,"[10770, 10749]",False
 1288069,Tenzing,Tenzing,11.3801,8.087,352,2026-10-09,en,"[18, 36, 12]",False
@@ -70286,7 +70286,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1770853,The Getaway,The Getaway,5.2625,0.0,0,2026-09-17,en,[18],False
 1654566,Vibe,वाइब,5.2589,0.0,0,2026-09-18,hi,"[28, 35, 18]",False
 1373198,Twisted,Twisted,5.2571,4.639,54,2026-02-06,en,"[27, 53]",False
-1476614,All of a Sudden,急に具合が悪くなる,12.2838,7.8,98,2026-06-19,ja,[18],False
+1476614,All of a Sudden,急に具合が悪くなる,12.2838,7.823,99,2026-06-19,ja,[18],False
 1632473,"This, That, and Everything in Between","Ganito, Ganyan, Ganoon",5.2452,6.375,4,2026-08-13,tl,"[18, 10751]",False
 1751285,SOOBIN LIVE CONCERT MOVIE: ALL-ROUNDER,SOOBIN LIVE CONCERT MOVIE: ALL-ROUNDER,5.2446,8.0,1,2026-09-10,vi,"[10402, 99]",False
 1125701,Midwinter Break,Midwinter Break,5.2444,7.286,28,2026-02-20,en,[18],False
@@ -70535,7 +70535,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1325614,Badland Rising,Badland Rising,4.1048,5.0,1,2026-09-04,en,"[28, 80]",False
 1469229,The Djinn's Curse 2,ของแขก 2,4.0992,1.0,1,2026-06-25,th,[27],False
 1752154,9/11: United We Stand -- 25 Years Later,9/11: United We Stand -- 25 Years Later,4.0967,3.667,3,2026-09-01,en,[99],False
-1591675,Look Back,ルックバック,4.6277,8.316,76,2026-09-11,ja,[18],False
+1591675,Look Back,ルックバック,4.6277,8.361,79,2026-09-11,ja,[18],False
 1341422,The Eyes of Others,Gli occhi degli altri,4.0953,5.983,30,2026-03-19,it,"[18, 53]",False
 1517127,Drifter,Drifter,4.092,5.0,1,2026-09-12,en,"[28, 18]",False
 1760395,Stolen Babies,Stolen Babies,4.0909,10.0,1,2026-09-01,en,[99],False
@@ -70824,7 +70824,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1753405,Pentimento,Pentimento,3.519,0.0,0,2026-10-08,en,[18],False
 1286491,Jimpa,Jimpa,3.5185,6.7,8,2026-02-06,en,[18],False
 1339175,The Birthday Party,The Birthday Party,4.4445,6.0,23,2026-04-17,en,[18],False
-1568060,Perfect Liars,Perfectos mentirosos,13.0011,6.878,74,2026-11-20,es,"[18, 10749, 53]",False
+1568060,Perfect Liars,Perfectos mentirosos,13.0011,6.88,75,2026-11-20,es,"[18, 10749, 53]",False
 1650377,Tradita,Tradita,3.5152,0.0,0,2026-03-13,it,[53],False
 1597825,Le Parachute,Le Parachute,3.5151,0.0,0,2026-03-15,fr,"[12, 10402, 9648]",False
 912378,Dridam,ദൃഢം,3.5149,5.5,12,2026-05-08,ml,"[80, 53]",False
@@ -71231,7 +71231,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1647918,The Bridge,The Bridge,3.0861,0.0,0,2026-05-17,en,[],False
 1644901,Prank Ojol,Prank Ojol,5.8508,0.0,0,2026-03-01,en,"[9648, 18, 28, 80, 35]",False
 1762016,Resídua,Resídua,3.0857,0.0,0,2026-09-10,el,[18],False
-1050981,Being Heumann,Being Heumann,5.8484,6.906,48,2026-11-06,en,"[18, 36]",False
+1050981,Being Heumann,Being Heumann,5.8484,6.888,49,2026-11-06,en,"[18, 36]",False
 1758660,Irailak,Irailak,3.0852,0.0,0,2026-09-21,eu,[99],False
 1589906,UFC 325: Volkanovski vs. Lopes 2,UFC 325: Volkanovski vs. Lopes 2,3.084,8.0,1,2026-01-31,en,[28],False
 1493590,Attack of the Killer Tomatoes: Organic Intelligence,Attack of the Killer Tomatoes: Organic Intelligence,3.0837,0.0,0,2026-08-07,en,"[35, 27, 878]",False
@@ -71563,7 +71563,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1655906,Hater,Хейтер,2.8696,5.0,3,2026-04-09,ru,"[18, 35, 10749]",False
 1747314,High Card,High Card,2.8693,0.0,0,2026-08-17,en,"[53, 80, 28]",False
 1741329,Simon Says,Simon Says,2.8681,4.667,3,2026-07-30,en,"[27, 53]",False
-1473784,Bunker,Bunker,2.8675,0.0,0,2026-12-03,fr,"[53, 18]",False
+1473784,Bunker,Bunker,5.2253,7.5,2,2026-12-11,en,"[18, 53]",False
 1474225,Alive,Viva,2.8674,5.3,3,2026-06-19,ca,"[35, 18, 878]",False
 1708236,Los Vampires,Los Vampires,2.8671,0.0,0,2026-07-21,en,"[27, 53, 9648]",False
 982116,Butthole Surfers: The Hole Truth and Nothing Butt,Butthole Surfers: The Hole Truth and Nothing Butt,2.8671,0.0,0,2026-08-24,en,"[99, 10402]",False
@@ -71812,7 +71812,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1760200,The Sunsets in the West,The Sunsets in the West,2.7448,0.0,0,2026-09-10,en,"[18, 10402]",False
 1604146,Mr. Puzzle,Mr. Puzzle,2.7443,0.0,0,2026-02-28,en,"[35, 53, 878]",False
 1629469,Sweety Naughty Crazy,ஸ்வீட்டி நாட்டி கிரேசி,2.7442,5.0,1,2026-02-13,ta,"[10749, 35, 18]",False
-1578488,Merry Christmas Aubrey Flint,Merry Christmas Aubrey Flint,5.2615,7.0,2,2026-11-06,en,[35],False
+1578488,Merry Christmas Aubrey Flint,Merry Christmas Aubrey Flint,5.2615,6.0,3,2026-11-06,en,[35],False
 1724056,L'Emma,L'Emma,2.7438,0.0,0,2026-05-17,ca,"[18, 35]",False
 1510435,Celtic Utopia,Útóipe Cheilteach,2.7436,0.0,0,2026-09-04,en,"[99, 10402]",False
 1700691,Room Service,Oda Servisi,2.7429,0.0,0,2026-06-06,tr,[],False
@@ -71990,7 +71990,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1499146,Stepmother,Macocha,2.6712,0.0,0,2026-03-05,pl,[18],False
 1688455,Night Drift,Night Drift,2.671,0.0,0,2026-07-24,th,"[18, 10749]",False
 1612058,The News,Nyheterna,2.67,0.0,0,2026-01-25,sv,[],False
-1241803,Les Misérables,Les Misérables,14.8224,6.995,94,2026-10-14,fr,"[36, 10749, 18]",False
+1241803,Les Misérables,Les Misérables,14.8224,7.005,95,2026-10-14,fr,"[36, 10749, 18]",False
 1757926,Field Queens,Field Queens,2.6699,0.0,0,2026-08-29,en,[],False
 1759464,Fire & Ice,Fire & Ice,2.6698,0.0,0,2026-08-29,en,"[37, 10402]",False
 1638406,Urchins,Urchins,2.6697,0.0,0,2026-07-09,en,[12],False
@@ -72059,7 +72059,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1562638,Diamond,Diamond,2.6476,5.7,3,2026-05-19,en,"[80, 9648]",False
 1755458,Peekers,Peekers,2.6475,0.0,0,2026-09-26,en,[],False
 1745256,Сухой завтрак,Сухой завтрак,2.647,0.0,0,2026-08-19,ru,[18],False
-1440539,Itllu Arjuna,ఇట్లు అర్జున,2.6469,0.0,0,2026-10-30,te,"[28, 10749]",False
+1440539,Itllu Arjuna,ఇట్లు అర్జున,4.8697,6.5,2,2026-11-12,te,"[28, 10749, 53]",False
 1369286,What is Love?,C’est quoi l’amour ?,2.6463,6.063,48,2026-05-06,fr,"[35, 18]",False
 1679234,Coisa Ruim,Coisa Ruim,2.6461,0.0,0,2026-04-13,pt,[35],False
 1251900,The Shrine,신사: 악귀의 속삭임,2.6459,2.7,3,2026-02-06,ko,"[27, 9648]",False
@@ -79293,7 +79293,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 628534,The White Tiger,The White Tiger,3.9378,6.986,1067,2021-01-13,en,"[18, 80, 9648]",False
 583689,Moxie,Moxie,3.0121,7.176,891,2021-03-03,en,"[35, 18, 10402]",False
 578908,Bad Trip,Bad Trip,3.3683,6.113,632,2021-03-25,en,"[35, 12]",False
-768334,A Classic Horror Story,A Classic Horror Story,3.6131,5.842,1104,2021-07-01,it,"[27, 9648]",False
+768334,A Classic Horror Story,A Classic Horror Story,3.6131,5.843,1105,2021-07-01,it,"[27, 9648]",False
 785533,The Princess Switch 3: Romancing the Star,The Princess Switch 3: Romancing the Star,3.2476,6.692,483,2021-11-18,en,"[10749, 35]",False
 615658,Awake,Awake,3.2373,5.8,1227,2021-06-09,en,"[18, 878, 53]",False
 1225093,Underpants Thief,ජංගි හොරා,3.4494,10.0,1,2021-12-23,si,[18],False
@@ -79342,7 +79342,7 @@ tmdb_id,title,original_title,popularity,vote_average,vote_count,release_date,ori
 1786283,Petardos y Magnolias,Petardos y Magnolias,12.7953,0.0,0,2026-11-12,es,[18],False
 1733518,Bouma,ഭൗമ,13.9943,6.5,4,2026-11-12,ml,"[9648, 53]",False
 1801852,Fraggle Rock: A Holiday Gift,Fraggle Rock: A Holiday Gift,11.8525,7.1,5,2026-12-03,en,"[35, 10751, 10402]",False
-1561834,Last Meal,Son Yemek,12.7651,8.0,17,2026-11-18,tr,"[10749, 18]",False
+1561834,Last Meal,Son Yemek,12.7651,7.944,18,2026-11-18,tr,"[10749, 18]",False
 1820666,Labas Pasok,Labas Pasok,12.2858,5.0,1,2026-11-13,tl,[18],False
 1489396,Eetha,ईथा,13.1157,6.0,1,2026-12-04,hi,[18],False
 1600653,The 12 Dates of Christmas,The 12 Dates of Christmas,12.2823,0.0,0,2026-12-31,en,"[35, 10749]",False
