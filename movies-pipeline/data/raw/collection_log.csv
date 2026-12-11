@@ -1,2 +1,3 @@
 run_at,tmdb_status,tmdb_downloaded,the_numbers_status,the_numbers_downloaded,rotten_tomatoes_status,rotten_tomatoes_looked_up,rotten_tomatoes_found,tmdb_rows,the_numbers_rows,rotten_tomatoes_rows,master_rows,movies_in_all_sources
 2026-12-11T13:09:02+00:00,ok,4000,ok,800,ok,126,121,76838,800,3525,78670,342
+2026-12-11T14:53:02+00:00,ok,4000,ok,800,ok,116,109,76842,800,3595,78678,382

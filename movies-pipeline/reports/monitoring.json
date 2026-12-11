@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-12-11T14:39:19+00:00",
+  "generated_at": "2026-12-11T14:53:03+00:00",
   "max_age_hours": 72.0,
   "freshness": {
-    "last_run": "2026-12-11T13:09:02+00:00",
-    "age_hours": 1.5,
+    "last_run": "2026-12-11T14:53:02+00:00",
+    "age_hours": 0.0,
     "ok": true
   },
   "sources": {
     "tmdb": {
-      "last_answer": "2026-12-11T13:09:02+00:00",
-      "age_hours": 1.5,
+      "last_answer": "2026-12-11T14:53:02+00:00",
+      "age_hours": 0.0,
       "ok": true
     },
     "the_numbers": {
-      "last_answer": "2026-12-11T13:09:02+00:00",
-      "age_hours": 1.5,
+      "last_answer": "2026-12-11T14:53:02+00:00",
+      "age_hours": 0.0,
       "ok": true
     },
     "rotten_tomatoes": {
-      "last_answer": "2026-12-11T13:09:02+00:00",
-      "age_hours": 1.5,
+      "last_answer": "2026-12-11T14:53:02+00:00",
+      "age_hours": 0.0,
       "ok": true
     }
   },
   "completeness": {
     "tmdb": 4000,
     "the_numbers": 800,
-    "rotten_tomatoes": 121,
+    "rotten_tomatoes": 109,
     "empty": [],
     "ok": true
   },
@@ -59,21 +59,21 @@
   },
   "current": {
     "what": "analysis table (data/merged)",
-    "movies": 78670
+    "movies": 78678
   },
   "drift": {
     "popularity": {
-      "score": 0.0335,
+      "score": 0.0337,
       "threshold": 0.1,
       "drifted": false
     },
     "vote_average": {
-      "score": 0.0047,
+      "score": 0.0048,
       "threshold": 0.1,
       "drifted": false
     },
     "vote_count": {
-      "score": 0.0056,
+      "score": 0.0057,
       "threshold": 0.1,
       "drifted": false
     },
@@ -88,12 +88,12 @@
       "drifted": false
     },
     "critic_score_percentage": {
-      "score": 0.0109,
+      "score": 0.0115,
       "threshold": 0.1,
       "drifted": false
     },
     "audience_score_percentage": {
-      "score": 0.0439,
+      "score": 0.0562,
       "threshold": 0.1,
       "drifted": false
     }
@@ -105,19 +105,19 @@
     },
     "votes_box_office_correlation": {
       "reference": 0.4747,
-      "current": 0.4477
+      "current": 0.4462
     },
     "critics_audience_agreement": {
       "reference": 0.4347,
-      "current": 0.4251
+      "current": 0.4224
     },
     "median_gap": {
       "reference": -2.0,
-      "current": -1.0
+      "current": 0.0
     },
     "large_gap_share": {
       "reference": 40.1914,
-      "current": 39.8301
+      "current": 39.6101
     }
   }
 }
