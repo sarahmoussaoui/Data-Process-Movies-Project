@@ -1,8 +1,10 @@
 """Tests for The Numbers collector. The website is replaced by a fake one: no internet."""
 
+import pandas as pd
 import pytest
 import requests
 
+from movies_pipeline import validate
 from movies_pipeline.sources import the_numbers
 
 SETTINGS = {
@@ -119,3 +121,30 @@ def test_fetch_the_numbers_skips_a_movie_page_that_fails(fake_site, monkeypatch)
     movies = the_numbers.fetch_the_numbers(2025, 2025, SETTINGS)
 
     assert list(movies["title_url"]) == ["Big Hit (2025)"]
+
+
+def test_movie_title_always_has_one_space_before_the_year():
+    """Seen on 16 December 2026: new pages gave "Avengers: Doomsday(2026)"."""
+    year_in_its_own_tag = "<html><h1>Avengers: Doomsday <span>(2026)</span></h1></html>"
+    no_space = "<html><h1>Dune: Part Three(2026)</h1></html>"
+    two_spaces = "<html><h1>Big Hit  (2025)</h1></html>"
+    already_right = "<html><h1>Avengers: Endgame (2019)</h1></html>"
+
+    assert the_numbers.parse_movie_title(year_in_its_own_tag) == "Avengers: Doomsday (2026)"
+    assert the_numbers.parse_movie_title(no_space) == "Dune: Part Three (2026)"
+    assert the_numbers.parse_movie_title(two_spaces) == "Big Hit (2025)"
+    assert the_numbers.parse_movie_title(already_right) == "Avengers: Endgame (2019)"
+
+
+def test_repaired_titles_pass_the_raw_validation():
+    titles = pd.Series(
+        [
+            the_numbers.parse_movie_title("<h1>Avengers: Doomsday<a>(2026)</a></h1>"),
+            the_numbers.parse_movie_title(
+                "<h1>Chiikawa the Movie (\u6620\u753b\u3061\u3044\u304b\u308f)(2026)</h1>"
+            ),
+        ]
+    )
+
+    assert titles.str.match(validate.TITLE_WITH_YEAR).all()
+    assert the_numbers.parse_movie_title("<html><p>no heading</p></html>") is None

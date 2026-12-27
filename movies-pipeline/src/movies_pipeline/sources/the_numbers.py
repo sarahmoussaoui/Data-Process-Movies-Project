@@ -6,6 +6,7 @@ A movie page is only visited the first time the movie is seen.
 """
 
 import logging
+import re
 import time
 from typing import Any
 from urllib.parse import urljoin
@@ -56,9 +57,17 @@ def parse_year_table(html: str, base_url: str) -> list[dict]:
 
 
 def parse_movie_title(html: str) -> str | None:
-    """Return the heading of a movie page, for example "Avengers: Endgame (2019)"."""
+    """Return the heading of a movie page, for example "Avengers: Endgame (2019)".
+
+    The year is always returned as " (YYYY)", with one space before it. On some pages the
+    year sits in its own tag, or is written right after the title; read as it is, the
+    heading would then be "Avengers: Doomsday(2026)" and the raw data would fail validation.
+    """
     heading = BeautifulSoup(html, "html.parser").find("h1")
-    return heading.get_text(strip=True) if heading else None
+    if heading is None:
+        return None
+    title = " ".join(heading.get_text(strip=True).split())
+    return re.sub(r"\s*(\(\d{4}\))$", r" \1", title) or None
 
 
 def fetch_the_numbers(
